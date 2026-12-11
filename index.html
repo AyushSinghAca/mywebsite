@@ -4,2149 +4,876 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ayush Singh | Maybe Cosmologist</title>
-
-    <!-- Typography -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-
     <style>
-        /* CSS Variables */
+        /* =====================================================================
+           PAGE BACKGROUND  (everything below the night-sky first screen)
+           ---------------------------------------------------------------------
+           --page-color : the light background colour. Some alternatives:
+                          #EEF1F7 starlight blue (current) · #F3EFE8 warm paper
+                          #EEF3EF pale sage · #F2EEF5 soft lavender
+           --page-image : to use a background picture, put the image in this
+                          folder and change `none` to  url('./your-image.jpg')
+           --page-veil  : how much the colour softens the picture so text stays
+                          readable: 0 = picture at full strength, 1 = hidden.
+           ===================================================================== */
         :root {
-            --bg:        #F5F3ED;
-            --bg-card:   #EDEAE0;
-            --ink:       #18171A;
-            --muted:     #6B6763;
-            --faint:     rgba(24, 23, 26, 0.07);
-            --accent:    #B33A22;
-            --accent-dk: #8C2D18;
-            --gold:      #C8A96E;
+            --page-color: #E2D5BE;   /* dry soil / sand */
+            --page-image: none;
+            --page-veil:  0.86;
+            /* dusty grain texture layered over the colour */
+            --page-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.25 0 0 0 0 0.14 0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+                          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.30 0 0 0 0 0.18 0 0 0 0.35 -0.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+        }
 
+        :root {
+            --night:  #0A0C16;
+            --night2: #141833;
+            --star:   #E9E4D8;
+            --ink:    #0E0C0A;
+            --muted:  #3A322A;
+            --faint:  rgba(24, 23, 26, 0.10);
+            --accent: #26388A;
+            --accent-dk: #17235A;
+            --link-band: rgba(52, 71, 143, 0.11);
+            --gold:   #C8A96E;
             --font-serif: 'Cormorant Garamond', Georgia, serif;
             --font-sans:  'DM Sans', sans-serif;
             --font-mono:  'DM Mono', monospace;
-
-            --sidebar-w: 300px;
-            --ease:      cubic-bezier(0.16, 1, 0.3, 1);
+            --nav-h: 58px;
         }
-
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-
         body {
-            background-color: var(--bg);
+            background-color: var(--page-color);
             color: var(--ink);
             font-family: var(--font-sans);
             font-size: 1.0625rem;
-            line-height: 1.65;
-            overflow-x: hidden;
+            line-height: 1.7;
+            font-weight: 450;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
-
         body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 9999;
+            content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+            background: var(--page-image) center / cover no-repeat;
         }
-
-        .bg-layer {
-            position: fixed;
-            inset: 0;
-            background-image: url('./bg.jpg');
-            background-size: cover;
-            background-position: center;
-            opacity: 1;
-            pointer-events: none;
-            z-index: 0;
+        body::after {
+            content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background: var(--page-grain), var(--page-color); opacity: var(--page-veil);
         }
-
-        ::selection { background: var(--ink); color: var(--bg); }
-
-        h1, h2, h3, h4 {
-            font-family: var(--font-serif);
-            font-weight: 600;
-            line-height: 1.15;
-            color: var(--ink);
-        }
-
-        .mono {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-
-        p { margin-bottom: 1.4rem; font-weight: 300; }
+        ::selection { background: var(--ink); color: var(--page-color); }
+        h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 600; line-height: 1.2; }
+        p { margin-bottom: 1.2rem; font-weight: 300; }
         p:last-child { margin-bottom: 0; }
-
         a {
-            color: var(--ink);
-            text-decoration: none;
-            border-bottom: 1px solid transparent;
-            transition: color 0.25s, border-color 0.25s;
+            color: var(--accent); text-decoration: none; font-weight: 400;
+            border-radius: 3px; padding: 0 0.12em; margin: 0 -0.12em;
+            -webkit-box-decoration-break: clone; box-decoration-break: clone;
+            transition: background-color .2s, color .2s;
         }
-        a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+        a:hover { color: var(--accent-dk); background-color: var(--link-band); }
+        .mono { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
 
-        .layout {
-            display: grid;
-            grid-template-columns: var(--sidebar-w) 1fr;
-            min-height: calc(100vh - 4rem);
-            max-width: 1400px;
-            margin: 2rem auto;
+        /* ================= HERO: the night sky ================= */
+        .hero {
             position: relative;
-            z-index: 1;
-            background: rgba(245, 243, 237, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-radius: 16px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-        }
-
-        .sidebar {
-            position: sticky;
-            top: 2rem;
-            height: calc(100vh - 4rem);
-            overflow-y: auto;
-            padding: 3rem 2.5rem 3rem 3rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            border-right: 1px solid var(--faint);
-            scrollbar-width: none;
-        }
-        .sidebar::-webkit-scrollbar { display: none; }
-
-        .sidebar-photo-wrap {
-            width: 88px;
-            height: 88px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 2px solid var(--faint);
-            margin-bottom: 1.6rem;
-            background: transparent;
-            flex-shrink: 0;
-            position: relative;
-        }
-        .sidebar-photo-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .sidebar-photo-wrap::after {
-            content: 'A·S';
-            position: absolute;
-            inset: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+            background:
+                linear-gradient(90deg, rgba(6, 8, 16, 0.90) 0%, rgba(6, 8, 16, 0.68) 50%, rgba(6, 8, 16, 0.30) 100%),
+                linear-gradient(to bottom, rgba(6, 8, 16, 0.25), rgba(6, 8, 16, 0.55)),
+                url('./images/hubble-ultra-deep-field.jpg') center / cover no-repeat,
+                var(--night);
+            color: var(--star);
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-family: var(--font-serif);
-            font-size: 1.3rem;
-            font-style: italic;
-            color: var(--muted);
-            z-index: -1;
-        }
-
-        .brand h1 {
-            font-size: 2rem;
-            letter-spacing: -0.025em;
-            margin-bottom: 0.3rem;
-        }
-
-        .brand .tagline {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.1em;
-            color: var(--accent);
-            text-transform: uppercase;
-            display: block;
-            margin-bottom: 1.2rem;
-        }
-
-        .brand .poetic {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-size: 1rem;
-            color: var(--muted);
-            line-height: 1.5;
-            padding-left: 1rem;
-            border-left: 2px solid var(--gold);
-            margin-bottom: 2.5rem;
-        }
-
-        .cv-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.55rem 1.1rem;
-            border: 1px solid var(--ink);
-            border-radius: 2px;
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--ink);
-            border-bottom: 1px solid var(--ink);
-            transition: background 0.25s var(--ease), color 0.25s var(--ease);
-            margin-bottom: 2.5rem;
-            width: fit-content;
-        }
-        .cv-btn:hover {
-            background: var(--ink);
-            color: var(--bg);
-            border-bottom-color: var(--ink);
-        }
-        .cv-btn svg { width: 11px; height: 11px; flex-shrink: 0; }
-
-        .nav-list {
-            list-style: none;
-            margin-top: auto;
-        }
-
-        .nav-item { margin-bottom: 0.2rem; }
-
-        .nav-btn {
-            background: none;
-            border: none;
-            width: 100%;
-            text-align: left;
-            cursor: pointer;
-            font-family: var(--font-sans);
-            font-size: 0.92rem;
-            font-weight: 400;
-            color: var(--muted);
-            padding: 0.5rem 0.8rem 0.5rem 2rem;
-            border-radius: 3px;
-            position: relative;
-            transition: color 0.25s, background 0.25s;
-        }
-
-        .nav-btn::before {
-            content: attr(data-num);
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            color: rgba(24, 23, 26, 0.22);
-            transition: color 0.25s;
-        }
-
-        .nav-btn:hover { color: var(--ink); background: var(--faint); }
-
-        .nav-btn.active {
-            color: var(--accent);
-            background: rgba(179, 58, 34, 0.06);
-            font-weight: 500;
-        }
-        .nav-btn.active::before { color: var(--accent); }
-
-        .main-content {
-            padding: 5rem 7rem 5rem 5.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .tab-pane { display: none; max-width: 760px; }
-
-        .tab-pane.active {
-            display: block;
-            animation: fadeUp 0.65s var(--ease) forwards;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(18px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        .section-header {
-            margin-bottom: 3.5rem;
-        }
-
-        .section-header .mono {
-            display: block;
-            margin-bottom: 0.6rem;
-            color: var(--accent);
-        }
-
-        .section-header h2 {
-            font-size: 3.2rem;
-            letter-spacing: -0.025em;
-        }
-
-        .rule {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin: 2.5rem 0;
-        }
-        .rule::before, .rule::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--faint);
-        }
-        .rule span {
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            letter-spacing: 0.12em;
-            color: var(--muted);
-            white-space: nowrap;
-        }
-
-        .hero-pullquote {
-            font-family: var(--font-serif);
-            font-size: 2rem;
-            line-height: 1.4;
-            font-weight: 300;
-            color: var(--ink);
-            margin-bottom: 0.75rem;
-            position: relative;
-            padding-left: 1.5rem;
-            border-left: 3px solid var(--accent);
-        }
-
-        .hero-sub {
-            font-family: var(--font-serif);
-            font-style: italic;
-            color: var(--muted);
-            font-size: 1.05rem;
-            margin-bottom: 0;
-            padding-left: 1.5rem;
-        }
-
-        .hero-stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0;
-            margin-top: 3rem;
-            border: 1px solid var(--faint);
-            border-radius: 4px;
             overflow: hidden;
         }
+        .image-credit {
+            position: absolute; z-index: 1; right: 1rem; bottom: 0.7rem;
+            font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.04em;
+            color: rgba(233, 228, 216, 0.55);
+        }
+        .hero-inner {
+            position: relative; z-index: 1;
+            width: 100%; max-width: 1080px;
+            margin: 0 auto; padding: 3.2rem 2rem 5.8rem;
+            display: grid; grid-template-columns: 1fr auto; gap: 2rem 3rem; align-items: center;
+        }
+        .hero .kicker { color: var(--gold); display: block; margin-bottom: 1.4rem; }
+        .hero { --link-band: rgba(200, 169, 110, 0.28); }
+        .hero a:hover { color: #FFFFFF; }
+        .hero a { color: var(--gold); }
+        .hero .scroll-cue { color: rgba(244, 239, 228, 0.92); }
+        .hero .scroll-cue:hover { color: var(--gold); }
+        .hero h1 {
+            font-size: clamp(3.4rem, 9vw, 7.2rem);
+            font-weight: 300; letter-spacing: -0.03em; line-height: 0.95;
+            color: #F4EFE4; margin-bottom: 1.6rem;
+        }
+        .hero h1 em { font-style: italic; font-weight: 300; color: var(--gold); }
+        .hero .interests {
+            font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em;
+            text-transform: uppercase; color: rgba(244, 239, 228, 0.88);
+            max-width: 640px; line-height: 1.9; margin-bottom: 1.5rem;
+        }
+        .hero blockquote {
+            font-family: var(--font-serif); font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+            font-weight: 400; line-height: 1.45; max-width: 640px;
+            padding-left: 1.2rem; border-left: 2px solid #8A9BE0;
+            color: #FFFFFF; margin-bottom: 1.6rem;
+        }
+        .hero-boxes { display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start; max-width: 720px; }
+        .hero-box {
+            display: flex; gap: 0.9rem; align-items: baseline;
+            padding: 0.7rem 1rem; border: 1px solid rgba(233, 228, 216, 0.18); border-radius: 3px;
+            font-size: 0.92rem; font-weight: 400; color: #F7F3EA;
+            background: rgba(6, 8, 16, 0.62);
+            backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+        }
+        .hero-box .mono { color: var(--gold); white-space: nowrap; min-width: 6.5rem; }
+        .hero-box.seeking { border-color: rgba(200, 169, 110, 0.45); }
+        .hero-photo {
+            width: 240px; height: 240px; border-radius: 50%; overflow: hidden;
+            border: 1px solid rgba(233, 228, 216, 0.25);
+            box-shadow: 0 0 0 10px rgba(233, 228, 216, 0.04), 0 0 80px rgba(200, 169, 110, 0.18);
+        }
+        .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .scroll-cue {
+            position: absolute; z-index: 1; left: 50%; bottom: 1.6rem; transform: translateX(-50%);
+            color: rgba(233, 228, 216, 0.7); margin: 0; text-align: center; white-space: nowrap;
+        }
+        .scroll-cue:hover { color: var(--gold); background: none; }
+        .scroll-cue span { display: block; font-size: 1.2rem; animation: drift 2.4s ease-in-out infinite; }
+        @keyframes drift { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(5px); opacity: 1; } }
 
-        .org-strip {
-            margin-top: 3rem;
-            padding-top: 2.5rem;
-            border-top: 1px solid var(--faint);
-        }
-        .org-strip .mono {
-            display: block;
-            margin-bottom: 1.2rem;
-        }
-        .org-strip-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-        }
-        .org-strip-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.8rem;
-            width: 160px;
-            text-align: center;
-        }
-        .org-strip-logo {
-            width: 150px;
-            height: 150px;
-            object-fit: contain;
-            transition: transform 0.25s var(--ease);
-        }
-        .org-strip-item:hover .org-strip-logo {
-            transform: translateY(-3px);
-        }
-        .org-strip-item span {
-            font-family: var(--font-mono);
-            font-size: 0.62rem;
-            letter-spacing: 0.04em;
-            color: var(--muted);
-            line-height: 1.3;
-        }
-        @media (max-width: 768px) {
-            .org-strip-row { gap: 1.5rem; }
-            .org-strip-item { width: 100px; }
-            .org-strip-logo { width: 88px; height: 88px; }
-        }
-
-        .stat-item {
-            padding: 1.2rem 1.5rem;
+        /* ================= Sticky tabs ================= */
+        .topnav {
+            position: sticky; top: 0; z-index: 20; height: var(--nav-h);
+            background: color-mix(in srgb, var(--page-color) 92%, transparent);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--faint);
-            border-right: 1px solid var(--faint);
+        }
+        .topnav-inner {
+            max-width: 1080px; margin: 0 auto; height: 100%; padding: 0 2rem;
+            display: flex; align-items: center; gap: 2rem;
+        }
+        .topnav .home-link { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+        .topnav ul {
+            list-style: none; display: flex; gap: 0.15rem; margin-left: auto;
+            overflow-x: auto; scrollbar-width: none;
+        }
+        .topnav ul::-webkit-scrollbar { display: none; }
+        .topnav a.tab {
+            display: block; margin: 0; white-space: nowrap;
+            font-size: 0.84rem; color: var(--muted);
+            padding: 0.35rem 0.65rem; border-radius: 3px; transition: color .2s, background .2s;
+        }
+        .topnav a.tab:hover { color: var(--ink); background: var(--faint); }
+        .topnav a.tab.active { color: var(--accent); background: rgba(52, 71, 143, 0.08); font-weight: 500; }
+
+        /* ================= At a glance ================= */
+        .glance { max-width: 1080px; margin: 0 auto; padding: 4.5rem 2rem 0; }
+        .glance-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--faint); }
+        .glance-grid div { padding: 1.1rem 1.2rem 1.1rem 0; border-bottom: 1px solid var(--faint); }
+        .glance-grid .mono { display: block; margin-bottom: 0.15rem; }
+        .glance-grid .val { font-family: var(--font-serif); font-size: 1.3rem; }
+
+        /* ================= Reading column ================= */
+        main { max-width: 1080px; margin: 0 auto; padding: 0 2rem 3rem; }
+        .page-section, #contact {
+            display: grid; grid-template-columns: 240px minmax(0, 760px); gap: 3rem;
+            padding: 5.5rem 0 4.5rem; border-bottom: 1px solid var(--faint);
+            scroll-margin-top: var(--nav-h);
+        }
+        #contact { border-bottom: none; }
+        .section-header { position: sticky; top: calc(var(--nav-h) + 2.5rem); align-self: start; }
+        .section-header .mono { display: block; color: var(--accent); margin-bottom: 0.6rem; }
+        .section-header h2 { font-size: 2.3rem; letter-spacing: -0.02em; font-weight: 400; }
+        .section-body { min-width: 0; }
+
+        .sub-heading {
+            font-family: var(--font-mono); font-size: 0.7rem; font-weight: 400;
+            letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+            margin: 2.8rem 0 1.2rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--faint);
+        }
+        .section-body > .sub-heading:first-child { margin-top: 0; }
+
+        /* About */
+        .about-text { font-size: 1.12rem; line-height: 1.95; text-align: justify; hyphens: auto; }
+        .about-text + .about-text { margin-top: 1.1rem; }
+        .about-text:first-of-type::first-letter {
+            float: left; font-family: var(--font-serif); font-size: 4.2rem; line-height: 0.85;
+            padding: 0.35rem 0.55rem 0 0; color: var(--accent);
         }
 
-        .stat-item:nth-child(even) { border-right: none; }
-        .stat-item:nth-last-child(-n+2) { border-bottom: none; }
-
-        .stat-item .mono { margin-bottom: 0.3rem; }
-
-        .stat-item .val {
-            font-family: var(--font-serif);
-            font-size: 1.15rem;
-            line-height: 1.35;
-            display: block;
+        /* Entries: project title first, institute small underneath */
+        .entry { position: relative; padding: 0 0 2.8rem 2rem; border-left: 1px solid var(--faint); }
+        .entry:last-child { padding-bottom: 0.5rem; }
+        .entry::before {
+            content: ''; position: absolute; left: -5px; top: 0.4rem;
+            width: 9px; height: 9px; border-radius: 50%;
+            background: var(--page-color); border: 2px solid var(--accent);
         }
+        .entry-meta { margin-bottom: 0.35rem; }
+        .entry-meta .mode { color: var(--accent); margin-left: 0.8rem; }
+        .entry h3 { font-size: 1.55rem; line-height: 1.25; }
+        .entry-org {
+            display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;
+            font-size: 0.85rem; color: var(--muted); margin: 0.35rem 0 0.9rem;
+        }
+        .entry-org .role { color: var(--ink); font-weight: 500; }
+        .entry-org .org-logo { width: 22px; height: 22px; object-fit: contain; }
+        .entry-summary { margin-bottom: 0.9rem; }
+        .entry ul { margin: 0 0 1.2rem 1.1rem; }
+        .entry li { font-weight: 300; margin-bottom: 0.45rem; }
+        .entry li::marker { color: var(--accent); }
+        .meta-pill { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-right: 0.3rem; }
+        .advisors { font-size: 0.92rem; margin-top: 0.9rem; }
 
-        .editorial-text {
-            column-count: 2;
-            column-gap: 3rem;
-            text-align: justify;
-            hyphens: auto;
-            font-size: 1rem;
-        }
-
-        .editorial-text p:first-of-type::first-letter {
-            float: left;
-            font-family: var(--font-serif);
-            font-size: 4.5rem;
-            line-height: 0.82;
-            padding-right: 0.6rem;
-            color: var(--accent);
-            margin-top: 0.4rem;
-        }
-
-        .book-style-layout {
-            display: flex;
-            flex-direction: column;
-            gap: 2.5rem;
-            margin-top: 3rem;
-        }
-
-        .bio-paragraph {
-            width: 100%;
-        }
-
-        .bio-paragraph h3 {
-            margin-bottom: 1rem;
-            font-size: 1.25rem;
-            letter-spacing: 0.04em;
-        }
-
-        .bio-paragraph p {
-            line-height: 2;
-            text-align: justify;
-            font-size: 1.02rem;
-            opacity: 0.92;
-        }
-
-        .bio-divider {
-            width: 100%;
-            height: 1px;
-            background: rgba(24, 23, 26, 0.08);
-        }
-
-        .timeline-item {
-            display: grid;
-            grid-template-columns: 140px 1fr;
-            gap: 2rem;
-            padding-bottom: 3rem;
-            margin-bottom: 3rem;
-            border-bottom: 1px solid var(--faint);
-            position: relative;
-        }
-
-        .timeline-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 120px;
-            top: 0.5rem;
-            bottom: -3rem;
-            width: 1px;
-            background: var(--faint);
-        }
-        .timeline-item:last-child::before { display: none; }
-
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            left: calc(120px + 2rem - 4px);
-            top: 0.55rem;
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-
-        .timeline-meta {
-            text-align: right;
-            padding-top: 0.25rem;
-        }
-        .timeline-meta .mono { line-height: 1.6; }
-
-        .timeline-content h3 {
-            font-size: 1.6rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .org-heading {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 0.4rem;
-        }
-        .org-logo {
-            width: 100px;
-            height: 100px;
-            object-fit: contain;
-            border-radius: 10px;
-            flex-shrink: 0;
-            background: #FFFFFF;
-            padding: 8px;
-            border: 1px solid var(--faint);
-            box-shadow: 0 3px 10px rgba(24, 23, 26, 0.08);
-        }
-        .org-heading h3 { margin-bottom: 0; }
-
-        .timeline-content h4 {
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            font-weight: 400;
-            color: var(--accent);
-            letter-spacing: 0.05em;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-        }
-
-        .meta-pill {
-            display: inline-block;
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-right: 0.4rem;
-            margin-bottom: 0.25rem;
-        }
-
-        .work-details {
-            margin: 0.5rem 0 1.4rem;
-        }
+        /* "Read more": clearly a button */
+        .work-details { margin: 0; }
         .work-details summary {
-            cursor: pointer;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent);
-            list-style: none;
-            margin-bottom: 1.2rem;
-            user-select: none;
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            cursor: pointer; list-style: none; user-select: none;
+            padding: 0.42rem 0.9rem; border-radius: 999px;
+            border: 1px solid rgba(24, 23, 26, 0.55);
+            background: rgba(24, 23, 26, 0.04);
+            font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--ink);
+            transition: background .2s, color .2s;
         }
         .work-details summary::-webkit-details-marker { display: none; }
-        .work-details summary::before { content: '+ '; }
-        .work-details[open] summary::before { content: '– '; }
-        .work-details summary:hover { color: var(--accent-dk); }
-        .work-details p:last-child { margin-bottom: 1.4rem; }
-
-        .abstract-block {
-            background: transparent;
-            padding: 2.8rem;
-            border-left: 3px solid var(--accent);
-            border-radius: 0 4px 4px 0;
-            position: relative;
+        .work-details summary::after { content: '↓'; font-size: 0.85rem; transition: transform .25s; }
+        .work-details[open] summary::after { transform: rotate(180deg); }
+        .work-details summary:hover { background: var(--ink); color: #fff; }
+        .work-details summary .less { display: none; }
+        .work-details[open] summary .more { display: none; }
+        .work-details[open] summary .less { display: inline; }
+        .work-details .details-body {
+            margin-top: 1rem; padding: 1.3rem 1.5rem;
+            background: rgba(255, 255, 255, 0.55); border-left: 2px solid var(--accent); border-radius: 0 3px 3px 0;
         }
+        .details-body ul { margin-bottom: 0; }
 
-        .abstract-block::before {
-            content: '§';
-            position: absolute;
-            top: 1.5rem;
-            right: 2rem;
-            font-family: var(--font-serif);
-            font-size: 3rem;
-            color: var(--faint);
-            line-height: 1;
+        /* Publications */
+        .pub-entry h3 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+        .pub-entry .mono { display: block; margin-bottom: 1rem; }
+        .pub-entry .poster-title { font-family: var(--font-serif); font-style: italic; font-size: 1.2rem; }
+        .pub-note {
+            position: relative; overflow: hidden; margin-top: 3rem;
+            padding: 2.2rem 2.4rem; border-radius: 4px;
+            background: radial-gradient(ellipse at 85% 20%, var(--night2), var(--night) 70%);
+            color: var(--star);
         }
-
-        .abstract-block h3 {
-            font-size: 1.75rem;
-            margin-bottom: 1.2rem;
-            line-height: 1.25;
+        .pub-note::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none;
+            background-image:
+                radial-gradient(1px 1px at 12% 30%, rgba(255,255,255,.8), transparent),
+                radial-gradient(1px 1px at 78% 18%, rgba(255,255,255,.7), transparent),
+                radial-gradient(1.5px 1.5px at 90% 70%, rgba(255,255,255,.6), transparent),
+                radial-gradient(1px 1px at 55% 85%, rgba(255,255,255,.5), transparent),
+                radial-gradient(1px 1px at 35% 12%, rgba(255,255,255,.6), transparent);
         }
+        .pub-note h3 { position: relative; font-size: 1.7rem; font-weight: 400; font-style: italic; color: var(--gold); margin-bottom: 0.6rem; }
+        .pub-note p { position: relative; font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.6; color: rgba(244, 239, 228, 0.9); }
 
-        .abstract-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            margin-bottom: 1.8rem;
-            padding-bottom: 1.2rem;
-            border-bottom: 1px solid var(--faint);
-        }
+        /* Awards */
+        .award-list { list-style: none; }
+        .award-list li { padding: 1.3rem 0; border-bottom: 1px solid var(--faint); }
+        .award-list li:first-child { padding-top: 0; }
+        .award-list li:last-child { border-bottom: none; }
+        .award-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; }
+        .award-top h3 { font-size: 1.32rem; }
+        .award-top .mono { white-space: nowrap; color: var(--accent); }
+        .award-list p { margin: 0.3rem 0 0; }
 
-        .abstract-meta .mono strong { color: var(--accent); }
+        /* Coursework */
+        .course-institution { font-size: 0.92rem; color: var(--muted); margin: -0.4rem 0 1.2rem; }
+        .course-columns { list-style: none; columns: 2; column-gap: 2.5rem; }
+        .course-columns li { break-inside: avoid; padding: 0.45rem 0; border-bottom: 1px solid var(--faint); font-weight: 300; }
+        .study-list { list-style: none; }
+        .study-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 0.7rem 0; border-bottom: 1px solid var(--faint); }
+        .study-list .study-source { font-size: 0.9rem; color: var(--muted); text-align: right; }
 
-        .abstract-meta .org-heading {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            margin-bottom: 0;
-        }
-        .abstract-meta .org-logo {
-            width: 100px;
-            height: 100px;
-            padding: 5px;
-            border-radius: 8px;
-        }
+        /* Skills */
+        .skill-list { list-style: none; }
+        .skill-list li { padding: 1.1rem 0; border-bottom: 1px solid var(--faint); }
+        .skill-list li:first-child { padding-top: 0; }
+        .skill-list li:last-child { border-bottom: none; }
+        .skill-list h3 { font-size: 1.2rem; margin-bottom: 0.25rem; }
+        .skill-list p { margin: 0; font-size: 0.98rem; color: #3a3836; }
 
-        .coming-soon {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 260px;
-            text-align: center;
-            color: var(--muted);
-            border: 1px dashed rgba(24, 23, 26, 0.15);
-            border-radius: 4px;
-            padding: 3rem;
-        }
-
-        .coming-soon p {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            color: var(--muted);
-        }
-
-        .coming-soon span {
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: rgba(24, 23, 26, 0.3);
-        }
-
-        .publication-layout {
-            display: flex;
-            flex-direction: column;
-            gap: 2.5rem;
-            margin-top: 3rem;
-        }
-
-        .publication-block {
-            width: 100%;
-        }
-
-        .publication-block h3 {
-            margin-bottom: 1.2rem;
-            font-size: 1.3rem;
-            letter-spacing: 0.04em;
-        }
-
-        .publication-block p {
-            line-height: 1.9;
-            margin-bottom: 1rem;
-            text-align: justify;
-        }
-
-        .publication-divider {
-            width: 100%;
-            height: 1px;
-            background: rgba(24, 23, 26, 0.08);
-        }
-        .publication-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .publication-card {
-            padding: 2rem;
-            border: 1px solid var(--faint);
-            border-radius: 4px;
-            background: transparent;
-            transition: all 0.3s ease;
-        }
-
-        .publication-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent);
-        }
-
-        .publication-tag {
-            display: inline-block;
-            margin-bottom: 1rem;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.12em;
-            color: var(--accent);
-            text-transform: uppercase;
-        }
-
-        .publication-card h3 {
-            margin-bottom: 1.4rem;
-            line-height: 1.5;
-            font-size: 1.3rem;
-        }
-
-        .publication-card p {
-            line-height: 1.9;
-            margin-bottom: 1rem;
-            opacity: 0.92;
-        }
-
-        .data-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
-        }
-
-        .data-group {
-            padding: 1.8rem;
-            background: transparent;
-            border-radius: 4px;
-            border-top: 2px solid var(--faint);
-            transition: border-color 0.25s;
-        }
-
-        .data-group:hover { border-top-color: var(--accent); }
-
-        .data-group h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.9rem;
-            padding-bottom: 0.6rem;
-            border-bottom: 1px solid var(--faint);
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .data-group p {
-            font-size: 0.95rem;
-            color: var(--muted);
-            line-height: 1.9;
-            margin-bottom: 0;
-        }
-
-        .coursework-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .coursework-layout .data-group {
-            height: 100%;
-        }
-
-        .coursework-layout .data-group p {
-            line-height: 1.9;
-        }
-
-        .plain-list {
-            list-style: none;
-            margin-top: 0.5rem;
-        }
-
-        .plain-list li {
-            display: flex;
-            gap: 1rem;
-            padding: 1.4rem 0;
-            border-bottom: 1px solid var(--faint);
-        }
-        .plain-list li:first-child { border-top: 1px solid var(--faint); }
-
-        .plain-list .li-dot {
-            flex-shrink: 0;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent);
-            margin-top: 0.55rem;
-        }
-
-        .plain-list .li-body h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.2rem;
-        }
-
-        .plain-list .li-body .mono { margin-bottom: 0.5rem; display: block; }
-
-        .plain-list .li-body p { margin-bottom: 0; opacity: 0.92; }
-
-        .contact-list { list-style: none; margin-top: 2rem; }
-
-        .contact-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 1.5rem;
-            padding: 1.5rem 0;
-            border-bottom: 1px solid var(--faint);
-        }
+        /* Contact (original styles) */
+        .contact-list { list-style: none; margin-top: 0; min-width: 0; }
+        .contact-list li { display: flex; align-items: flex-start; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--faint); }
         .contact-list li:first-child { border-top: 1px solid var(--faint); }
-
-        .contact-list .contact-icon {
-            width: 36px;
-            height: 36px;
-            border: 1px solid var(--faint);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-top: 0.2rem;
-        }
+        .contact-list .contact-icon { width: 36px; height: 36px; border: 1px solid var(--faint); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.2rem; }
         .contact-list .contact-icon svg { width: 14px; height: 14px; color: var(--muted); }
-
         .contact-info .mono { margin-bottom: 0.3rem; }
+        .contact-info a { font-family: var(--font-serif); font-style: italic; font-size: 1.3rem; display: block; width: fit-content; color: var(--ink); }
+        .contact-info span.plain { font-family: var(--font-serif); font-style: italic; font-size: 1.3rem; display: block; }
+        .contact-info .email-note { font-family: var(--font-mono); font-style: normal; font-size: 0.68rem; letter-spacing: 0.06em; color: var(--muted); }
+        #contact .section-header::before { content: '09 · Contact'; display: block; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.09em; color: var(--accent); margin-bottom: 0.6rem; }
 
-        .contact-info a {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-size: 1.3rem;
-            display: block;
-        }
-
-        .contact-info span.plain {
-            font-family: var(--font-serif);
-            font-style: italic;
-            font-size: 1.3rem;
-            display: block;
-        }
-
-        .watermark {
-            position: fixed;
-            right: -6vw;
-            top: 50%;
-            transform: translateY(-50%) rotate(90deg);
-            font-family: var(--font-mono);
-            font-size: 13vw;
-            color: rgba(24, 23, 26, 0.018);
+        /* ================= Cosmic clock ================= */
+        .cosmic-clock {
+            position: fixed; z-index: 30; left: 1.4rem; bottom: 1.4rem;
+            padding: 0.7rem 0.95rem; border-radius: 4px;
+            background: rgba(10, 12, 22, 0.88); color: var(--star);
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.05em;
+            line-height: 1.6; min-width: 230px;
+            opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s;
             pointer-events: none;
-            white-space: nowrap;
-            z-index: 0;
-            letter-spacing: -0.05em;
-            user-select: none;
         }
+        .cosmic-clock.visible { opacity: 1; transform: none; }
+        .cosmic-clock .z { font-family: var(--font-serif); font-size: 1.35rem; letter-spacing: 0; color: #F4EFE4; }
+        .cosmic-clock .epoch { color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; }
+        .cosmic-clock .bar { height: 2px; margin-top: 0.45rem; background: rgba(233, 228, 216, 0.15); border-radius: 2px; overflow: hidden; }
+        .cosmic-clock .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--gold), #6f86ff); }
 
-        @media (max-width: 1100px) {
-            .main-content { padding: 4rem 4rem 4rem 4rem; }
+        /* Places I have learned from: bottom row of the first screen */
+        .places { grid-column: 1 / -1; padding-top: 1.3rem; border-top: 1px solid rgba(233, 228, 216, 0.14); }
+        .places .mono { display: block; margin-bottom: 0.8rem; color: rgba(233, 228, 216, 0.62); }
+        .places ol { list-style: none; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.2rem 1.8rem; }
+        .places li { width: 118px; }
+        .places a { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; color: inherit; margin: 0; padding: 0; }
+        .places a:hover { background: none; color: inherit; }
+        .places a:hover img { transform: translateY(-2px); }
+        .places img { height: 46px; width: 46px; padding: 2px; object-fit: contain; background: #fff; border-radius: 8px; transition: transform .2s; }
+        .places img.wide { width: auto; max-width: 118px; }
+        .places span { font-size: 0.72rem; line-height: 1.35; color: rgba(244, 239, 228, 0.82); }
+        .places a span.country { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-top: -0.3rem; }
+        footer { max-width: 1080px; margin: 0 auto; padding: 2.5rem 2rem 7rem; border-top: 1px solid var(--faint); }
+        footer p { font-size: 0.82rem; color: var(--muted); max-width: 700px; }
+        footer .mono { display: block; margin-bottom: 0.6rem; }
+
+        /* ================= Responsive ================= */
+        @media (max-width: 960px) {
+            .page-section, #contact { grid-template-columns: 1fr; gap: 1.8rem; padding: 4rem 0 3.5rem; }
+            .section-header { position: static; }
+            .hero-inner { grid-template-columns: 1fr; }
+            .hero-photo { order: -1; width: 150px; height: 150px; }
+            .places ol { justify-content: center; }
         }
-
-        @media (max-width: 768px) {
-            .layout {
-                display: block;
-                margin: 1rem;
-                min-height: calc(100vh - 2rem);
-            }
-
-            .sidebar {
-                position: relative;
-                height: auto;
-                top: 0;
-                padding: 2rem;
-                border-right: none;
-                border-bottom: 1px solid var(--faint);
-            }
-
-            .brand .poetic { margin-bottom: 1.5rem; }
-
-            .nav-list {
-                display: flex;
-                overflow-x: auto;
-                gap: 0.25rem;
-                padding-bottom: 0.5rem;
-                scrollbar-width: none;
-                margin-top: 0;
-            }
-            .nav-list::-webkit-scrollbar { display: none; }
-
-            .nav-btn {
-                white-space: nowrap;
-                padding-left: 0.8rem;
-            }
-            .nav-btn::before { display: none; }
-
-            .main-content { padding: 2rem; }
-
-            .editorial-text { column-count: 1; }
-
-            .data-grid { grid-template-columns: 1fr; }
-
-            .coursework-layout { grid-template-columns: 1fr; }
-
-            .hero-stats { grid-template-columns: 1fr; }
-            .stat-item { border-right: none !important; }
-            .stat-item:last-child { border-bottom: none; }
-
-            .timeline-item {
-                grid-template-columns: 1fr;
-                gap: 0.25rem;
-            }
-            .timeline-meta { text-align: left; }
-            .timeline-item::before, .timeline-item::after { display: none; }
-
-            .abstract-meta { flex-direction: column; gap: 0.5rem; }
-
-            .watermark { display: none; }
-
-            .section-header h2 { font-size: 2.4rem; }
-
-            .publication-grid { grid-template-columns: 1fr; }
+        @media (max-width: 700px) {
+            .topnav .home-link { display: none; }
+            .topnav-inner { padding: 0 0.8rem; }
+            .topnav ul { margin-left: 0; }
+            .topnav ul { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 1.5rem; }
+            .glance-grid { grid-template-columns: 1fr 1fr; }
+            main, .glance, footer { padding-left: 1.3rem; padding-right: 1.3rem; }
+            .hero-inner { padding: 4.5rem 1.3rem 6rem; }
+            .hero-box { flex-direction: column; gap: 0.2rem; }
+            .scroll-cue { bottom: 2.6rem; }
+            .image-credit { left: 1rem; right: 1rem; text-align: center; }
+            .course-columns { columns: 1; }
+            .award-top, .study-list li { flex-direction: column; gap: 0.1rem; }
+            .study-list .study-source { text-align: left; }
+            .entry { padding-left: 1.4rem; }
+            .cosmic-clock { left: 0.8rem; right: 0.8rem; bottom: 0.8rem; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 0.8rem; align-items: baseline; }
+            .cosmic-clock .z { font-size: 1.1rem; }
+            .cosmic-clock .bar { flex-basis: 100%; }
+            /* phones: shrink the clock to a small corner pill so it doesn't cover text */
+            .cosmic-clock { left: auto; right: 0.6rem; bottom: 0.6rem; padding: 0.3rem 0.65rem 0.35rem; font-size: 0.6rem; }
+            .cosmic-clock .z { font-size: 0.95rem; }
+            .cosmic-clock .epoch { display: none; }
+            .cosmic-clock .bar { margin-top: 0.25rem; }
+            .about-text { text-align: left; hyphens: manual; }
         }
-        
-
-/* ========================================
-   SELF-LEARNING & ADVANCED STUDIES
-======================================== */
-
-.self-learning-box {
-    width: 100%;
-    padding: clamp(1.25rem, 3vw, 2.5rem);
-    margin-top: 1.5rem;
-    border: 1px solid var(--border, rgba(128, 128, 128, 0.25));
-    border-radius: 20px;
-    background: var(--card-bg, rgba(128, 128, 128, 0.045));
-    box-sizing: border-box;
-}
-
-/* Section header */
-
-.self-learning-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding-bottom: 1.6rem;
-    margin-bottom: 1.7rem;
-    border-bottom: 1px solid var(--border, rgba(128, 128, 128, 0.2));
-}
-
-.section-eyebrow {
-    display: inline-block;
-    margin-bottom: 0.65rem;
-    color: var(--accent);
-    font-family: var(--mono, monospace);
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-}
-
-.self-learning-header h3 {
-    margin: 0 0 0.75rem;
-    font-size: clamp(1.3rem, 2.4vw, 1.85rem);
-    line-height: 1.4;
-}
-
-.self-learning-header p {
-    max-width: 780px;
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.9;
-    opacity: 0.78;
-}
-
-.self-learning-count {
-    flex-shrink: 0;
-    padding: 0.5rem 0.75rem;
-    border: 1px solid var(--border, rgba(128, 128, 128, 0.25));
-    border-radius: 8px;
-    font-family: var(--mono, monospace);
-    font-size: 0.68rem;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    opacity: 0.8;
-}
-
-/* Resource grid */
-
-.self-learning-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.4rem;
-    align-items: stretch;
-}
-
-/* Individual resource cards */
-
-.learning-item {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    min-width: 0;
-    min-height: 340px;
-    padding: clamp(1.2rem, 2.5vw, 1.7rem);
-    border: 1px solid var(--border, rgba(128, 128, 128, 0.22));
-    border-radius: 16px;
-    background: var(--card-bg, rgba(128, 128, 128, 0.035));
-    box-sizing: border-box;
-    transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-.learning-item:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
-}
-
-/* Category and status */
-
-.learning-item-top {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.7rem;
-    margin-bottom: 1.3rem;
-}
-
-.learning-category {
-    color: var(--accent);
-    font-family: var(--mono, monospace);
-    font-size: 0.7rem;
-    line-height: 1.6;
-    letter-spacing: 0.045em;
-}
-
-.learning-status {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.3rem 0.6rem;
-    border-radius: 6px;
-    font-size: 0.68rem;
-    font-weight: 650;
-    white-space: nowrap;
-}
-
-.learning-status.completed {
-    color: #27865b;
-    background: rgba(39, 134, 91, 0.12);
-}
-
-.learning-status.reading {
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 12%, transparent);
-}
-
-/* Resource title and author */
-
-.learning-item h4 {
-    margin: 0 0 0.5rem;
-    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
-    line-height: 1.55;
-    overflow-wrap: anywhere;
-}
-
-.learning-author {
-    margin: 0 0 1rem;
-    font-size: 0.83rem;
-    line-height: 1.7;
-    opacity: 0.72;
-}
-
-/* Instructor details for online courses */
-
-.learning-instructor {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    margin: 0 0 1rem;
-    font-size: 0.78rem;
-    line-height: 1.65;
-    opacity: 0.75;
-}
-
-.learning-instructor strong {
-    font-size: 0.95rem;
-    font-weight: 650;
-    opacity: 1;
-}
-
-/* Longer descriptions */
-
-.learning-description {
-    margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.95;
-    overflow-wrap: anywhere;
-    opacity: 0.84;
-}
-
-/* Separate multiple books or resources in one card */
-
-.learning-entry {
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--border, rgba(128, 128, 128, 0.18));
-}
-
-.learning-entry:first-child {
-    padding-top: 0;
-}
-
-.learning-entry:last-of-type {
-    border-bottom: none;
-}
-
-.learning-entry h4 {
-    margin: 0.8rem 0 0.4rem;
-}
-
-.learning-entry .learning-author,
-.learning-entry .learning-instructor {
-    margin-bottom: 0.75rem;
-}
-
-.learning-footnote {
-    margin: 1rem 0 0;
-    font-size: 0.77rem;
-    line-height: 1.8;
-    opacity: 0.65;
-}
-
-/* Lecture progress */
-
-.learning-progress {
-    width: 100%;
-    margin-top: auto;
-    padding-top: 1.8rem;
-}
-
-.learning-progress-label {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.8rem;
-    margin-bottom: 0.7rem;
-    font-size: 0.78rem;
-    line-height: 1.6;
-}
-
-.learning-progress-label strong {
-    color: var(--accent);
-    white-space: nowrap;
-}
-
-.learning-progress-track {
-    width: 100%;
-    height: 7px;
-    overflow: hidden;
-    border-radius: 10px;
-    background: var(--border, rgba(128, 128, 128, 0.2));
-}
-
-.learning-progress-fill {
-    height: 100%;
-    border-radius: inherit;
-    background: var(--accent);
-    transition: width 0.35s ease;
-}
-
-.learning-progress-note {
-    margin: 0.65rem 0 0;
-    font-size: 0.73rem;
-    line-height: 1.7;
-    opacity: 0.65;
-}
-
-/* Official course links */
-
-.learning-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.8rem;
-    margin-top: 1.3rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border, rgba(128, 128, 128, 0.2));
-    color: var(--accent);
-    font-size: 0.85rem;
-    font-weight: 650;
-    text-decoration: none;
-}
-
-.learning-link span {
-    transition: transform 0.2s ease;
-}
-
-.learning-link:hover span {
-    transform: translate(3px, -3px);
-}
-
-/* Tablet */
-
-@media (max-width: 900px) {
-    .self-learning-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
-    }
-
-    .learning-item {
-        min-height: 320px;
-    }
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-    .self-learning-box {
-        padding: 1rem;
-        border-radius: 15px;
-    }
-
-    .self-learning-header {
-        flex-direction: column;
-        gap: 1rem;
-        padding-bottom: 1.2rem;
-        margin-bottom: 1.2rem;
-    }
-
-    .self-learning-header h3 {
-        font-size: 1.3rem;
-    }
-
-    .self-learning-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .learning-item {
-        min-height: auto;
-        padding: 1.2rem;
-        border-radius: 13px;
-    }
-
-    .learning-description {
-        font-size: 0.88rem;
-        line-height: 1.85;
-    }
-
-    .learning-progress {
-        margin-top: 1.5rem;
-    }
-
-    .self-learning-count {
-        align-self: flex-start;
-    }
-}
-
-/* Large desktop */
-
-@media (min-width: 1400px) {
-    .self-learning-grid {
-        gap: 1.6rem;
-    }
-
-    .learning-item {
-        min-height: 360px;
-        padding: 1.8rem;
-    }
-
-    .learning-description {
-        font-size: 0.93rem;
-    }
-}
-
-/* Respect reduced-motion preferences */
-
-@media (prefers-reduced-motion: reduce) {
-    .learning-item,
-    .learning-link span,
-    .learning-progress-fill {
-        transition: none;
-    }
-
-    .learning-item:hover {
-        transform: none;
-    }
-}
-</style>
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .scroll-cue span { animation: none; }
+        }
+    </style>
 </head>
 <body>
 
-<div class="bg-layer" aria-hidden="true"></div>
-<div class="watermark" aria-hidden="true">COSMOS</div>
-
-<div class="layout">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <div class="sidebar-photo-wrap">
-            <img src="./ayush.jpeg" alt="Ayush Singh" onerror="this.style.display='none'">
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+    <div class="hero-inner">
+        <div>
+            <span class="mono kicker">Integrated M.Sc. Physics · Birla Institute of Technology, Mesra</span>
+            <h1>Ayush <em>Singh</em></h1>
+            <p class="interests">Physics · Dark Universe · Astroparticle Physics · Computational Cosmology · Statistical Cosmology · Gravitational-Wave Astronomy</p>
+            <blockquote>I approach the Universe from three directions: <strong>astroparticle physics</strong>, asking what dark matter is and how it interacts; <strong>gravitational-wave astronomy</strong>, using merging compact objects to probe gravity and measure cosmic expansion; and <strong>cosmology</strong> as a whole, testing models of the Universe against real survey data.</blockquote>
+            <div class="hero-boxes">
+                <div class="hero-box">
+                    <span class="mono">Now</span>
+                    <span>Bachelor's thesis: testing ΛCDM and fluid dark matter with DESI data · ICE-CSIC, Spain &amp; Birla Institute of Technology, Mesra</span>
+                </div>
+                <div class="hero-box seeking">
+                    <span class="mono">Looking for</span>
+                    <span>A summer research internship in 2027 &amp; a master's programme starting in 2027</span>
+                </div>
+            </div>
         </div>
-
-        <div class="brand">
-            <h1>Ayush Singh</h1>
-            <span class="tagline">Physics · Dark Universe · Computational Cosmology · Gravitational Physics · Statistical Cosmology · Astronomy</span>
-            <p class="poetic">Love to Explore Cosmos through theory, computation and observation.</p>
+        <div class="hero-photo">
+            <img src="./ayush.jpeg" alt="Ayush Singh" onerror="this.parentElement.style.display='none'">
         </div>
+        <!-- Places I have learned from (in order) -->
+        <div class="places" aria-label="Places I have learned from">
+            <span class="mono">Places I have learned from</span>
+            <ol>
+                <li><a href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer"><img src="./logos/Birla_Institute_of_Technology_Mesra.png" alt="" onerror="this.style.display='none'"><span>Birla Institute of Technology, Mesra</span><span class="country">India</span></a></li>
+                <li><a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer"><img src="./logos/iia.png" alt="" onerror="this.style.display='none'"><span>Indian Institute of Astrophysics</span><span class="country">India</span></a></li>
+                <li><a href="https://iith.ac.in/" target="_blank" rel="noopener noreferrer"><img src="./logos/iith.png" alt="" onerror="this.style.display='none'"><span>Indian Institute of Technology Hyderabad</span><span class="country">India</span></a></li>
+                <li><a href="https://www.ast.cam.ac.uk/" target="_blank" rel="noopener noreferrer"><img src="./logos/University_of_Cambridge-Logo.wine.svg" alt="" onerror="this.style.display='none'"><span>University of Cambridge</span><span class="country">United Kingdom</span></a></li>
+                <li><a href="https://www.ice.csic.es/" target="_blank" rel="noopener noreferrer"><img class="wide" src="./logos/ice_csis.webp" alt="" onerror="this.style.display='none'"><span>Institute of Space Sciences (ICE-CSIC)</span><span class="country">Spain</span></a></li>
+            </ol>
+        </div>
+    </div>
+    <a class="scroll-cue mono" href="#about">Start today · travel back in time<span>↓</span></a>
+    <span class="image-credit">Hubble Ultra Deep Field · Credit: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team</span>
+</header>
 
-        <a href="./CV_singh_ayush.pdf" target="_blank" rel="noopener noreferrer" class="cv-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-            </svg>
-            My CV
-        </a>
+<!-- ================= TABS ================= -->
+<nav class="topnav" aria-label="Sections">
+    <div class="topnav-inner">
+        <a class="home-link" href="#top">Ayush Singh</a>
+        <ul>
+            <li><a class="tab" href="#about">About</a></li>
+            <li><a class="tab" href="#experience">Research</a></li>
+            <li><a class="tab" href="#awards">Awards</a></li>
+            <li><a class="tab" href="#publications">Publications</a></li>
+            <li><a class="tab" href="#workshops">Workshops</a></li>
+            <li><a class="tab" href="#coursework">Coursework</a></li>
+            <li><a class="tab" href="#skills">Skills</a></li>
+            <li><a class="tab" href="#extracurricular">Beyond Research</a></li>
+            <li><a class="tab" href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
 
-        <nav>
-            <ul class="nav-list">
-                <li class="nav-item"><button class="nav-btn active" data-num="01." data-target="home">Profile</button></li>
-                <li class="nav-item"><button class="nav-btn" data-num="02." data-target="about">About Me</button></li>
-                <li class="nav-item"><button class="nav-btn" data-num="03." data-target="experience">Research Experience</button></li>
-                <li class="nav-item"><button class="nav-btn" data-num="04." data-target="research">Projects</button></li>
-                <li class="nav-item"><button class="nav-btn" data-num="05." data-target="publications">Publications</button></li>
-                <li class="nav-item"><button class="nav-btn" data-num="06." data-target="workshops">Workshops</button></li>
-                <li class="nav-item"><button class="nav-btn" data-num="07." data-target="coursework">Coursework</button></li>
-                <li class="nav-item"><button class="nav-btn" data-num="08." data-target="skills">Skills</button></li>
-                <li class="nav-item"><button class="nav-btn" data-num="09." data-target="honors">Honors &amp; Volunteering</button></li>
-                <li class="nav-item"><button class="nav-btn" data-num="10." data-target="contact">Contact</button></li>
-            </ul>
-        </nav>
+<!-- ================= AT A GLANCE ================= -->
+<div class="glance">
+    <div class="glance-grid">
+        <div><span class="mono">Major</span><span class="val">Physics</span></div>
+        <div><span class="mono">Minor</span><span class="val">Mathematics and Computing</span></div>
+        <div><span class="mono">Current Status</span><span class="val">Senior Undergraduate</span></div>
+        <div><span class="mono">Institution</span><span class="val"><a href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer">Birla Institute of Technology, Mesra</a></span></div>
+        <div><span class="mono">Major CGPA</span><span class="val">9.30 / 10.0</span></div>
+        <div><span class="mono">Overall CGPA</span><span class="val">8.95 / 10.0</span></div>
+    </div>
+</div>
 
-    </aside>
-
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-
-        <!-- HOME -->
-        <section id="home" class="tab-pane active">
-            <div class="section-header">
-                <h2>Prologue</h2>
-            </div>
-
-            <p class="hero-pullquote">
-                "My aim is to explore how humanity understands the universe, examine the ideas that shape our understanding, and contribute my own perspective to the discussion."
-            </p>
-            <p class="hero-sub">Exploring the time, structure, and composition of the universe.</p>
-
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <span class="mono">Major</span>
-                    <span class="val"> Physics</span>
-                </div>
-                <div class="stat-item">
-                    <span class="mono">Minor</span>
-                    <span class="val">Computer Science</span>
-                </div>
-                <div class="stat-item">
-                    <span class="mono">Institution</span>
-                    <span class="val">Birla Institute of Technology, Mesra</span>
-                </div>
-                <div class="stat-item">
-                    <span class="mono">Current Status</span>
-                    <span class="val">Senior Undergraduate</span>
-                </div>
-                <div class="stat-item">
-                    <span class="mono">Major CGPA</span>
-                    <span class="val">9.25 / 10.0</span>
-                </div>
-                <div class="stat-item">
-                    <span class="mono">Overall CGPA</span>
-                    <span class="val">8.93 / 10.0</span>
-                </div>
-            </div>
-
-            <div class="org-strip">
-                <span class="mono">Institute Where I've Worked &amp; Learned</span>
-                <div class="org-strip-row">
-
-                    <a class="org-strip-item" href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer">
-                        <img class="org-strip-logo" src="./logos/Birla_Institute_of_Technology_Mesra.png" alt="BIT Mesra">
-                        <span>BIT Mesra</span>
-                    </a>
-                    <a class="org-strip-item" href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">
-                        <img class="org-strip-logo" src="./logos/iia.png" alt="Indian Institute of Astrophysics">
-                        <span>IIA</span>
-                    </a>
-                    <a class="org-strip-item" href="https://iith.ac.in/" target="_blank" rel="noopener noreferrer">
-                        <img class="org-strip-logo" src="./logos/iith.png" alt="IIT Hyderabad">
-                        <span>IIT Hyderabad</span>
-                    </a>
-                    <a class="org-strip-item" href="https://www.ast.cam.ac.uk/" target="_blank" rel="noopener noreferrer">
-                        <img class="org-strip-logo" src="./logos/University_of_Cambridge-Logo.wine.svg" alt="University of Cambridge">
-                        <span>Cambridge</span>
-                    </a>
-
-                </div>
-            </div>
-        </section>
+<main>
 
         <!-- ABOUT -->
-<section id="about" class="tab-pane">
-    <div class="section-header">
-        <h2>About Me</h2>
-    </div>
-
-    <div class="book-style-layout">
-
-        <div class="bio-paragraph">
-            <h3>Academic Background</h3>
-
-            <p>
-                I am a senior-year Physics (4th year) student at Birla Institute of Technology, Mesra, pursuing an Integrated M.Sc. in Physics with a minor in Computer Science. My interests lie primarily in theoretical and computational cosmology, particularly  dark matter, astroparticle physics, effective field theory, inflation, gravitational waves, dark energy, modified gravity, and the large-scale structure of the Universe.
-
-            </p>
-
-        </div>
-
-        <div class="bio-divider"></div>
-
-         <div class="bio-paragraph">
-            <h3>Current Goal</h3>
-
-<p>I am currently looking for an MSc in Physics, preferably at a university with strong research groups in astroparticle physics or theoretical cosmology. I am particularly interested in exploring topics such as inflationary cosmology, effective field theory, dark energy, and large-scale structure, while further developing my understanding of dark matter and astroparticle physics.</p>
-
-<p>I see my master's as an opportunity to explore different areas of physics before settling on a specific research direction for my PhD. If you know of any universities, MSc programmes, or research groups that align with these interests, please feel free to email me. I would greatly appreciate any suggestions or advice.</p>
-        </div>
-
-        <div class="bio-divider"></div>
-        
-
-        <div class="bio-paragraph">
-            <h3>Research Direction</h3>
-
-            <p>
-                My approach to physics is guided by an interdisciplinary perspective that spans observation, computation, statistical inference, and theoretical modeling. Rather than restricting myself to a single methodological framework, I aim to develop fluency across multiple approaches to better understand complex physical systems.
-            </p>
-
-            <p>
-                I view modern astrophysics and cosmology as deeply interconnected fields where observational data, numerical simulations, and analytical theory complement one another. Given the increasing availability of large astronomical datasets and computational resources, I believe developing experience across multiple approaches is valuable at this stage of training before specializing more deeply during graduate research.
-            </p>
-
-            <p>
-                My research journey reflects this progression. I began with introductory data-analysis-oriented projects that helped me build computational intuition. I then moved toward theoretical and numerical work in gravitational physics through a project on quasi-normal modes of wormholes, where I gained exposure to perturbation methods, numerical techniques, and gravitational wave physics.
-            </p>
-
-            <p>
-                Later, I worked with real observational datasets from UVIT/AstroSat and Gaia, gaining experience in multiwavelength astronomy, catalog cross-matching, stellar population analysis, and astrophysical data interpretation. I then extended this into dark matter physics, deriving constraints on dark matter–baryon scattering from the thermal properties of the Milky Way's circumgalactic medium, and most recently into gravitational-wave cosmology, building a joint Bayesian inference pipeline for dark-siren $H_0$ measurements. Currently, I am exploring computational and statistical approaches relevant to modern astrophysics and cosmology.
-            </p>
-        </div>
-
-        <div class="bio-divider"></div>
-
-        <div class="bio-paragraph">
-            <h3>Long-Term Vision</h3>
-
-            <p>
-                In the long term, I hope to pursue a Ph.D. in computational cosmology or astrophysics, ideally combining theoretical physics, numerical simulations, observational data analysis, and statistical methods.
-            </p>
-
-        </div>
-
-    </div>
-</section>
-
-        <!-- EXPERIENCE -->
-        <section id="experience" class="tab-pane">
+        <section id="about" class="page-section">
             <div class="section-header">
-                <h2>Experience</h2>
+                <span class="mono">01 · About</span>
+                <h2>About Me</h2>
             </div>
-
-            <div class="timeline">
-
-                <!-- CAMBRIDGE -->
-                <article class="timeline-item">
-    <div class="timeline-meta">
-        <span class="mono">Jul 2026 —<br>Aug 2026</span>
-        <br>
-        <span class="mono">On-site</span>
-    </div>
-
-    <div class="timeline-content">
-        <div class="org-heading">
-            <img class="org-logo" src="./logos/University_of_Cambridge-Logo.wine.svg" alt="University of Cambridge logo" onerror="this.style.display='none'">
-            <h3><a href="https://www.ast.cam.ac.uk/" target="_blank" rel="noopener noreferrer">Institute of Astronomy, University of Cambridge</a></h3>
-        </div>
-        <h4>Research Intern — Joint Bayesian Inference for Dark-Siren Gravitational-Wave Cosmology</h4>
-
-        <p>
-            I worked on a Bayesian inference pipeline for measuring the Hubble constant, H₀, using gravitational-wave events without identified host galaxies.
-        </p>
-
-        <details class="work-details">
-            <summary>Read more about this work</summary>
-
-            <p>
-                <span class="meta-pill">CHIMERA → Problem</span><br>
-                The starting point was CHIMERA, whose likelihood relied on pre-computed gravitational-wave posterior samples. This was not compatible with the point-wise, gradient-based inference I wanted to perform with BlackJAX.
-            </p>
-
-            <p>
-                <span class="meta-pill">Reformulation → Point-wise likelihood</span><br>
-                I re-derived the population, cosmology, rate, mass, and galaxy-catalog terms as JAX-native point-wise functions, turning the existing formulation into a likelihood that could be evaluated directly at each proposed parameter point.
-            </p>
-
-            <p>
-                <span class="meta-pill">Real data → Scalable computation</span><br>
-                I then connected the pipeline to real LIGO/Virgo strain data, the GLADE+ galaxy catalog, and the LVK O1–O4b injection campaign. Since evaluating the galaxy likelihood across the full catalog was computationally prohibitive, I implemented a chunked GPU calculation to make the inference tractable.
-            </p>
-
-            <p>
-                <span class="meta-pill">Inference → Unexpected bias</span><br>
-                The first full analysis revealed a systematic bias toward higher H₀. Rather than treating this as a sampler failure, I traced the behavior through the individual components of the likelihood and identified the source of the bias.
-            </p>
-
-            <p>
-                <span class="meta-pill">Debugging → Deeper limitation</span><br>
-                After correcting the pipeline-level issue, a residual effect remained when the distance range of a gravitational-wave event approached the effective depth of the GLADE+ galaxy catalog. This showed that the problem was no longer simply computational: the transition from catalog-informed inference to background-only inference can itself introduce a bias in H₀.
-            </p>
-
-            <p>
-                <span class="meta-pill">Result → Research question</span><br>
-                The project therefore evolved from building a scalable inference pipeline into investigating a more fundamental question: how does the finite depth of real galaxy catalogs limit dark-siren cosmology?
-            </p>
-        </details>
-
-        <p>
-            <span class="meta-pill">Advisors:</span> <a href="https://www.kicc.cam.ac.uk/directory/wh260" target="_blank" rel="noopener noreferrer">Prof. Will Handley</a> &amp; <a href="https://www.kicc.cam.ac.uk/staff/david-yallup" target="_blank" rel="noopener noreferrer">Dr.David Yallup</a>
-        </p>
-    </div>
-</article>
-
-                <!-- IIT HYDERABAD -->
-                <article class="timeline-item">
-    <div class="timeline-meta">
-        <span class="mono">May 2026 —<br>Jul 2026</span>
-        <br>
-        <span class="mono">On-site</span>
-    </div>
-
-    <div class="timeline-content">
-        <div class="org-heading">
-            <img class="org-logo" src="./logos/iith.png" alt="IIT Hyderabad logo" onerror="this.style.display='none'">
-            <h3><a href="https://iith.ac.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Technology, Hyderabad</a></h3>
-        </div>
-        <h4>Research Intern — Dark Matter–Baryon Scattering Constraints from the Milky Way Circumgalactic Medium (CGM)</h4>
-
-        <p>
-            Investigated whether the hot circumgalactic medium (CGM) of the Milky Way can be used as an independent probe of dark matter–baryon interactions. The project focused on constraining the scattering cross section from the thermal properties of the hot halo gas.
-        </p>
-
-        <details class="work-details">
-            <summary>Read more about this work</summary>
-
-            <p>
-                <strong>Approach:</strong> Developed a thermal-heating based analysis and derived upper limits on the dark matter–baryon scattering cross section for four velocity-dependent interaction models, <em>n = 2, 0, −2, −4</em>. The resulting constraints were compared with existing limits from cosmic microwave background (CMB) observations.
-            </p>
-
-            <p>
-                <strong>Results:</strong> Found that the CGM constraints are comparable to CMB limits for <em>n = 2</em> and <em>n = 0</em>, while the CMB provides stronger constraints for the more velocity-dependent cases, <em>n = −2</em> and <em>n = −4</em>. This demonstrates the potential of the Milky Way CGM as a complementary thermodynamic probe of dark matter interactions.
-            </p>
-
-            <p>
-                <strong>Outcome:</strong> The analysis forms a first exploratory study of CGM-based dark matter constraints and has been developed into a research manuscript currently in preparation.
-            </p>
-
-            <p>
-                <span class="meta-pill">Methods:</span>
-                Dark matter phenomenology · CGM heating · Scattering constraints · Velocity-dependent interactions · CMB comparison
-            </p>
-        </details>
-
-        <p>
-            <span class="meta-pill">Advisor:</span>
-            <a href="https://iith.ac.in/phy/divyasachdeva/" target="_blank" rel="noopener noreferrer">Prof. Divya Sachdeva</a>
-        </p>
-    </div>
-</article>
-
-                <!-- IIA -->
-                <article class="timeline-item">
-    <div class="timeline-meta">
-        <span class="mono">May 2025 —<br>Mar 2026</span>
-        <br>
-        <span class="mono">Hybrid</span>
-    </div>
-
-    <div class="timeline-content">
-        <div class="org-heading">
-            <img class="org-logo" src="./logos/iia.png" alt="Indian Institute of Astrophysics logo" onerror="this.style.display='none'">
-            <h3><a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Astrophysics</a></h3>
-        </div>
-        <h4>Research Intern — Disentangling Stellar Populations in the Western Halo of the SMC Using UVIT and Gaia DR3</h4>
-
-        <p>
-            Investigated stellar populations in the western outskirts of the Small Magellanic Cloud as the first author and primary investigator, leading the full research workflow from data acquisition to analysis and interpretation.
-        </p>
-
-        <details class="work-details">
-            <summary>Read more about this work</summary>
-
-            <p>
-                The study combined ultraviolet observations from UVIT/AstroSat FUV &amp; NUV  with optical photometry and astrometric data from Gaia to construct a multiwavelength view of the region.
-            </p>
-
-            <p>
-                I developed and executed the complete data analysis pipeline, including cross-matching multi-catalog datasets, source cleaning and filtering, and construction of stellar population diagnostics such as color–magnitude diagrams and spatial distribution maps. Applied advanced analysis techniques such as vector point diagrams, Gaussian Mixture Models (GMM), and kernel density estimation (KDE) to study stellar kinematics and separate Milky Way foreground stars (including 47 Tucanae) from SMC members, followed by isochrone fitting on UV/optical color–magnitude and color–color diagrams.
-            </p>
-
-            <p>
-                The analysis focused on identifying multiple stellar populations in this relatively underexplored outer region of the Small Magellanic Cloud and investigating possible tidal interactions. The results suggest population gradients and dynamical influence in the western outskirts, contributing to the understanding of the galaxy’s outer structure and evolutionary history.
-            </p>
-        </details>
-
-        <p>
-            <span class="meta-pill">Supervisors:</span> <a href="https://www.iiap.res.in/people/director/" target="_blank" rel="noopener noreferrer">Prof. Annapurni Subramaniam</a> &amp; <a href="https://www.iiap.res.in/people/profile/student/sipra-hota/" target="_blank" rel="noopener noreferrer">Dr. Sipra Hota</a>
-        </p>
-    </div>
-</article>
-
-                <!-- BIT Mesra ME -->
-                <article class="timeline-item">
-    <div class="timeline-meta">
-        <span class="mono">May 2024 —<br>Apr 2025</span>
-        <br>
-        <span class="mono">On-site</span>
-    </div>
-
-    <div class="timeline-content">
-        <div class="org-heading">
-            <img class="org-logo" src="./logos/Birla_Institute_of_Technology_Mesra.png" alt="BIT Mesra logo" onerror="this.style.display='none'">
-            <h3><a href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer">Birla Institute of Technology, Mesra</a></h3>
-        </div>
-        <h4>Research Intern — Performance Analysis and Optimization of a Consumption-Scale Biogas Plant</h4>
-
-        <p>
-            Contributed to the establishment and operational optimization of a newly commissioned biogas plant, focusing on system setup, performance monitoring, and experimental data collection.
-        </p>
-
-        <details class="work-details">
-            <summary>Read more about this work</summary>
-
-            <p>
-                The work involved designing and maintaining structured datasets to track plant efficiency, waste input composition, and energy output under varying operational conditions.
-            </p>
-
-            <p>
-                Performed data-driven analysis to evaluate system performance and identify optimal waste-to-feedstock ratios, with the goal of improving overall biogas yield and mechanical efficiency. Insights from the analysis were used to support iterative adjustments in operational parameters.
-            </p>
-
-            <p>
-                In addition to research responsibilities, provided technical assistance to Bachelor’s, Master’s, and Ph.D. students in data interpretation, and thesis-related analytical work. The project went on to win an INR 10,000 award at the BIT NISHAN Business Competition.
-            </p>
-        </details>
-
-        <p>
-            <span class="meta-pill">Supervisor:</span> <a href="https://bitmesra.ac.in/Show_profile/474455354E427932535479684B6D654F4D2F42506C513D3D" target="_blank" rel="noopener noreferrer">Prof. Rajeev Kumar</a>, Mechanical Engineering
-        </p>
-    </div>
-</article>
+            <div class="section-body">
+                <p class="about-text">
+                    I am a 4th-year student in the Integrated M.Sc. Physics programme at Birla Institute of Technology, Mesra, with a minor in Mathematics and Computing. My interests lie in <strong>astroparticle physics</strong>, <strong>gravitational-wave astronomy</strong> and <strong>cosmology</strong>. I have worked on testing ΛCDM and fluid dark matter with DESI data, dark-siren gravitational-wave cosmology, constraints on dark matter–baryon scattering from the Milky Way's circumgalactic medium, and quasi-normal modes of wormholes.
+                </p>
+                <p class="about-text">
+                    I would also love to explore more theoretical directions, such as <strong>effective field theory</strong>, alternative dark-matter models like <strong>WDM</strong>, and new methods of <strong>statistical inference</strong>. If you have or know of an opportunity, please feel free to ping me.
+                </p>
             </div>
         </section>
 
-        <!-- RESEARCH -->
-        <section id="research" class="tab-pane">
+        <!-- RESEARCH EXPERIENCE -->
+        <section id="experience" class="page-section">
             <div class="section-header">
-                <h2>Projects (kind of learning)</h2>
+                <span class="mono">02 · Research</span>
+                <h2>Research Experience</h2>
             </div>
+            <div class="section-body">
 
-      <!-- PREVIOUS PROJECT -->
-<div class="abstract-block">
-    <div class="abstract-meta">
-        <span class="mono">April 2025 — August 2025</span>
-    </div>
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">Dec 2026 — May 2027</span><span class="mono mode">Ongoing</span></div>
+                    <h3>Testing ΛCDM and Fluid Dark Matter with DESI Data</h3>
+                    <div class="entry-org">
+                        <img class="org-logo" src="./logos/ice_csis.webp" alt="" onerror="this.style.display='none'">
+                        <img class="org-logo" src="./logos/Birla_Institute_of_Technology_Mesra.png" alt="" onerror="this.style.display='none'">
+                        <span class="role">Bachelor's Thesis</span> ·
+                        <a href="https://www.ice.csic.es/" target="_blank" rel="noopener noreferrer">Institute of Space Sciences (ICE-CSIC), Spain</a> &amp;
+                        <a href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer">Birla Institute of Technology, Mesra, India</a>
+                    </div>
+                    <p class="entry-summary">Reproducing DESI BAO constraints on ΛCDM and dynamical dark energy, and testing a fluid dark matter model against the data.</p>
+                    <details class="work-details">
+                        <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
+                        <div class="details-body">
+                            <ul>
+                                <li>Formulating an observational analysis framework to reproduce DESI BAO constraints on ΛCDM and test dynamical dark energy parameterizations (w₀, wₐ) alongside additional galaxy survey datasets.</li>
+                                <li>Implementing a fluid dark matter model with extended degrees of freedom to reconstruct dark matter density evolution and test non-standard, model-independent pressureless dark matter behavior over cosmic time.</li>
+                            </ul>
+                        </div>
+                    </details>
+                    <p class="advisors"><span class="meta-pill">Advisors:</span>
+                        <a href="https://www.ice.csic.es/about-us/personnel" target="_blank" rel="noopener noreferrer">Isaac Tutusaus</a> &amp;
+                        <a href="https://bitmesra.ac.in/Show_profile/6C495252676C6647516A44364E33447935546C5066513D3D" target="_blank" rel="noopener noreferrer">Suman Ghosh</a></p>
+                </article>
 
-    <h3>Computational Study of Quasi-Normal Modes of Ellis–Bronnikov Wormholes</h3>
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">Jul 2026 — Aug 2026</span><span class="mono mode">On-site</span></div>
+                    <h3>Joint Bayesian Inference for Dark-Siren Gravitational-Wave Cosmology</h3>
+                    <div class="entry-org">
+                        <img class="org-logo" src="./logos/University_of_Cambridge-Logo.wine.svg" alt="" onerror="this.style.display='none'">
+                        <span class="role">Research Intern</span> ·
+                        <a href="https://www.ast.cam.ac.uk/" target="_blank" rel="noopener noreferrer">Institute of Astronomy, University of Cambridge</a>
+                    </div>
+                    <p class="entry-summary">Built a Bayesian inference pipeline to measure the Hubble constant, H₀, from gravitational-wave events without identified host galaxies.</p>
+                    <details class="work-details">
+                        <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
+                        <div class="details-body">
+                            <p><span class="meta-pill">CHIMERA → Problem</span><br>
+                            The starting point was CHIMERA, whose likelihood relied on pre-computed gravitational-wave posterior samples. This was not compatible with the point-wise, gradient-based inference I wanted to perform with BlackJAX.</p>
+                            <p><span class="meta-pill">Reformulation → Point-wise likelihood</span><br>
+                            I re-derived the population, cosmology, rate, mass, and galaxy-catalog terms as JAX-native point-wise functions, turning the existing formulation into a likelihood that could be evaluated directly at each proposed parameter point.</p>
+                            <p><span class="meta-pill">Real data → Scalable computation</span><br>
+                            I then connected the pipeline to real LIGO/Virgo strain data, the GLADE+ galaxy catalog, and the LVK O1–O4b injection campaign. Since evaluating the galaxy likelihood across the full catalog was computationally prohibitive, I implemented a chunked GPU calculation over 22.6M GLADE+ galaxies on the DIRAC HPC cluster, reproducing the unbatched likelihood to full floating-point precision.</p>
+                            <p><span class="meta-pill">Inference → Unexpected bias</span><br>
+                            The first full analysis revealed a systematic bias toward higher H₀. Rather than treating this as a sampler failure, I traced the behavior through the individual components of the likelihood and identified the source of the bias.</p>
+                            <p><span class="meta-pill">Debugging → Deeper limitation</span><br>
+                            After correcting the pipeline-level issue, a residual effect remained when the distance range of a gravitational-wave event approached the effective depth of the GLADE+ galaxy catalog. This showed that the problem was no longer simply computational: the transition from catalog-informed inference to background-only inference can itself introduce a bias in H₀.</p>
+                            <p><span class="meta-pill">Result → Research question</span><br>
+                            The project therefore evolved from building a scalable inference pipeline into investigating a more fundamental question: how does the finite depth of real galaxy catalogs limit dark-siren cosmology?</p>
+                        </div>
+                    </details>
+                    <p class="advisors"><span class="meta-pill">Advisors:</span>
+                        <a href="https://www.kicc.cam.ac.uk/directory/wh260" target="_blank" rel="noopener noreferrer">Will Handley</a> &amp;
+                        <a href="https://www.kicc.cam.ac.uk/staff/david-yallup" target="_blank" rel="noopener noreferrer">David Yallup</a></p>
+                </article>
 
-    <div class="abstract-meta">
-        <span class="mono">
-            Supervisor:
-            <strong>
-                <span class="org-heading">
-                    <img class="org-logo" src="./logos/Birla_Institute_of_Technology_Mesra.png" alt="BIT Mesra logo" onerror="this.style.display='none'">
-                    <a href="https://bitmesra.ac.in/Show_profile/6C495252676C6647516A44364E33447935546C5066513D3D" target="_blank" rel="noopener noreferrer">Prof. Suman Ghosh</a>
-                </span>
-            </strong>
-        </span>
-    </div>
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">May 2026 — Jul 2026</span><span class="mono mode">On-site</span></div>
+                    <h3>Dark Matter–Baryon Scattering Constraints from the Milky Way Circumgalactic Medium</h3>
+                    <div class="entry-org">
+                        <img class="org-logo" src="./logos/iith.png" alt="" onerror="this.style.display='none'">
+                        <span class="role">Research Intern</span> ·
+                        <a href="https://iith.ac.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Technology Hyderabad</a>
+                    </div>
+                    <p class="entry-summary">Used the thermal properties of the Milky Way's hot circumgalactic medium (CGM) as an independent probe of dark matter–baryon interactions.</p>
+                    <details class="work-details">
+                        <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
+                        <div class="details-body">
+                            <p><strong>Approach:</strong> Developed a thermal-heating based analysis and derived upper limits on the dark matter–baryon scattering cross section for four velocity-dependent interaction models, <em>n = 2, 0, −2, −4</em>. The resulting constraints were compared with existing limits from cosmic microwave background (CMB) observations.</p>
+                            <p><strong>Results:</strong> Found that the CGM constraints are comparable to CMB limits for <em>n = 2</em> and <em>n = 0</em>, while the CMB provides stronger constraints for the more velocity-dependent cases, <em>n = −2</em> and <em>n = −4</em>. This demonstrates the potential of the Milky Way CGM as a complementary thermodynamic probe of dark matter interactions.</p>
+                            <p><strong>Outcome:</strong> The analysis forms a first exploratory study of CGM-based dark matter constraints and has been developed into a research manuscript currently in preparation.</p>
+                            <p><span class="meta-pill">Methods:</span> Dark matter phenomenology · CGM heating · Scattering constraints · Velocity-dependent interactions · CMB comparison</p>
+                        </div>
+                    </details>
+                    <p class="advisors"><span class="meta-pill">Advisor:</span>
+                        <a href="https://iith.ac.in/phy/divyasachdeva/" target="_blank" rel="noopener noreferrer">Divya Sachdeva</a></p>
+                </article>
 
-    <p>
-        Undertook a supervised research training project focused on understanding and numerically reproducing the quasi-normal mode (QNM) analysis of Ellis–Bronnikov wormholes within a theoretical gravity framework. The work was based on an existing research study and aimed at developing familiarity with perturbation methods in curved spacetime.
-    </p>
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">May 2025 — Mar 2026</span><span class="mono mode">Hybrid</span></div>
+                    <h3>Disentangling Stellar Populations in the Western Halo of the SMC Using UVIT and Gaia DR3</h3>
+                    <div class="entry-org">
+                        <img class="org-logo" src="./logos/iia.png" alt="" onerror="this.style.display='none'">
+                        <span class="role">Research Intern</span> ·
+                        <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Astrophysics</a>
+                    </div>
+                    <p class="entry-summary">Led, as first author, a multiwavelength study of the stellar populations in the western outskirts of the Small Magellanic Cloud.</p>
+                    <details class="work-details">
+                        <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
+                        <div class="details-body">
+                            <p>As primary investigator, I led the full research workflow from data acquisition to analysis and interpretation. The study combined ultraviolet observations from UVIT/AstroSat FUV &amp; NUV with optical photometry and astrometric data from Gaia to construct a multiwavelength view of the region.</p>
+                            <p>I developed and executed the complete data analysis pipeline, including cross-matching multi-catalog datasets, source cleaning and filtering, and construction of stellar population diagnostics such as color–magnitude diagrams and spatial distribution maps. Applied advanced analysis techniques such as vector point diagrams, Gaussian Mixture Models (GMM), and kernel density estimation (KDE) to study stellar kinematics and separate Milky Way foreground stars (including 47 Tucanae) from SMC members, followed by isochrone fitting on UV/optical color–magnitude and color–color diagrams.</p>
+                            <p>The analysis focused on identifying multiple stellar populations in this relatively underexplored outer region of the Small Magellanic Cloud and investigating possible tidal interactions. The results suggest population gradients and dynamical influence in the western outskirts, contributing to the understanding of the galaxy’s outer structure and evolutionary history.</p>
+                        </div>
+                    </details>
+                    <p class="advisors"><span class="meta-pill">Advisors:</span>
+                        <a href="https://www.iiap.res.in/people/director/" target="_blank" rel="noopener noreferrer">Annapurni Subramaniam</a> &amp;
+                        <a href="https://www.iiap.res.in/people/profile/student/sipra-hota/" target="_blank" rel="noopener noreferrer">Sipra Hota</a></p>
+                </article>
 
-    <p>
-        Implemented standard computational techniques used in QNM analysis, including the WKB approximation, Prony method, and basic time-domain integration, to study their application in gravitational wave perturbation problems and black hole/wormhole spacetimes.
-    </p>
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">Apr 2025 — Jun 2025</span><span class="mono mode">On-site</span></div>
+                    <h3>Quasi-Normal Modes of Ellis–Bronnikov Wormholes</h3>
+                    <div class="entry-org">
+                        <img class="org-logo" src="./logos/Birla_Institute_of_Technology_Mesra.png" alt="" onerror="this.style.display='none'">
+                        <span class="role">Research Project</span> ·
+                        <a href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer">Birla Institute of Technology, Mesra</a>
+                    </div>
+                    <p class="entry-summary">Numerically reproduced the quasi-normal mode analysis of Ellis–Bronnikov wormholes, learning perturbation methods in curved spacetime.</p>
+                    <details class="work-details">
+                        <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
+                        <div class="details-body">
+                            <p>A supervised research training project within a theoretical gravity framework. I implemented higher-order WKB approximations, the Prony method, and basic time-domain integration in Python/SymPy to compute QNM frequencies, and studied their application to gravitational-wave perturbation problems in black hole and wormhole spacetimes.</p>
+                            <p>The project focused on learning and reproducing established numerical workflows, with emphasis on understanding the physical interpretation of quasi-normal ringing, numerical stability, and the behavior of perturbations in exotic compact object backgrounds.</p>
+                            <p>Through this work, I gained foundational exposure to gravitational wave physics, wormhole spacetimes, and numerical techniques used in general relativity, forming an early research base for further work in theoretical and computational astrophysics.</p>
+                        </div>
+                    </details>
+                    <p class="advisors"><span class="meta-pill">Advisor:</span>
+                        <a href="https://bitmesra.ac.in/Show_profile/6C495252676C6647516A44364E33447935546C5066513D3D" target="_blank" rel="noopener noreferrer">Suman Ghosh</a></p>
+                </article>
 
-    <p>
-        The project focused on learning and reproducing established numerical workflows, with emphasis on understanding the physical interpretation of quasi-normal ringing, numerical stability, and the behavior of perturbations in exotic compact object backgrounds.
-    </p>
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">May 2024 — Apr 2025</span><span class="mono mode">On-site</span></div>
+                    <h3>Performance Analysis and Optimization of a Consumption-Scale Biogas Plant</h3>
+                    <div class="entry-org">
+                        <img class="org-logo" src="./logos/Birla_Institute_of_Technology_Mesra.png" alt="" onerror="this.style.display='none'">
+                        <span class="role">Research Intern</span> ·
+                        <a href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer">Birla Institute of Technology, Mesra</a>
+                    </div>
+                    <p class="entry-summary">Helped set up and optimize a newly commissioned 150-kg capacity biogas plant through performance monitoring and data analysis.</p>
+                    <details class="work-details">
+                        <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
+                        <div class="details-body">
+                            <p>Supervised real-time telemetry data collection and maintained structured datasets to track plant efficiency, waste input composition, and energy output under varying operational conditions.</p>
+                            <p>Performed data-driven analysis to identify optimal waste-to-feedstock ratios and improve gas throughput, and developed statistical modeling tools in Python to predict daily methane yields from ambient temperature and pH fluctuations. Insights from the analysis were used to support iterative adjustments in operational parameters.</p>
+                            <p>In addition to research responsibilities, provided technical assistance to Bachelor’s, Master’s, and Ph.D. students in data interpretation and thesis-related analytical work. The project went on to win an INR 10,000 award at the BIT NISHAN Business Competition.</p>
+                        </div>
+                    </details>
+                    <p class="advisors"><span class="meta-pill">Supervisor:</span>
+                        <a href="https://bitmesra.ac.in/Show_profile/474455354E427932535479684B6D654F4D2F42506C513D3D" target="_blank" rel="noopener noreferrer">Rajeev Kumar</a>, Mechanical Engineering</p>
+                </article>
 
-    <p>
-        Through this work, gained foundational exposure to gravitational wave physics, wormhole spacetimes, and numerical techniques used in general relativity, forming an early research base for further work in theoretical and computational astrophysics.
-    </p>
-</div>
+            </div>
+        </section>
+
+        <!-- AWARDS -->
+        <section id="awards" class="page-section">
+            <div class="section-header">
+                <span class="mono">03 · Recognition</span>
+                <h2>Honors, Awards &amp; Fellowships</h2>
+            </div>
+            <div class="section-body">
+                <ul class="award-list">
+                    <li>
+                        <div class="award-top"><h3>Summer Research Fellowship, University of Cambridge</h3><span class="mono">2026</span></div>
+                        <p>Awarded £4,500 (approximately US$6,050) in research funding for computational cosmology at the Institute of Astronomy.</p>
+                    </li>
+                    <li>
+                        <div class="award-top"><h3>SURE Fellowship, Indian Institute of Technology Hyderabad</h3><span class="mono">2026</span></div>
+                        <p>Selected for the funded <em>Summer Undergraduate Research Exposure</em> via a nationwide competition of 30,000+ applicants.</p>
+                    </li>
+                    <li>
+                        <div class="award-top"><h3>Branch Topper Award, Birla Institute of Technology, Mesra</h3><span class="mono">2024 – 2026</span></div>
+                        <p>Awarded a 15% tuition fee waiver for securing Rank 1 in the Integrated M.Sc. Physics program in Semesters 2–6.</p>
+                    </li>
+                    <li>
+                        <div class="award-top"><h3>GP Birla Scholarship, Birla Institute of Technology, Mesra</h3><span class="mono">2025</span></div>
+                        <p>Received a 50% tuition fee refund for exceptional academic standing in Semester 4.</p>
+                    </li>
+                    <li>
+                        <div class="award-top"><h3>VSP Fellowship, Indian Institute of Astrophysics</h3><span class="mono">2025</span></div>
+                        <p>Awarded INR 35,000 support for observational astrophysics research.</p>
+                    </li>
+                    <li>
+                        <div class="award-top"><h3>Winner, BIT NISHAN Business Competition</h3><span class="mono">2024</span></div>
+                        <p>Secured INR 10,000 in prototype funding by pitching a commercial biogas plant model.</p>
+                    </li>
+                </ul>
+            </div>
         </section>
 
         <!-- PUBLICATIONS -->
-        <section id="publications" class="tab-pane">
+        <section id="publications" class="page-section">
             <div class="section-header">
-                <h2>Publications &amp; Conference Presentations</h2>
+                <span class="mono">04 · Publications</span>
+                <h2>Publications &amp; Presentations</h2>
             </div>
-
-            <div class="publication-grid">
-
-                <div class="publication-card">
-                    <span class="publication-tag">Journal Publication</span>
-
-                    <h3>UVIT Study of the Magellanic Clouds (U-SMAC) V.</h3>
-
+            <div class="section-body">
+                <h3 class="sub-heading">Conference Presentations</h3>
+                <div class="pub-entry">
+                    <h3>A Decade of AstroSat Observations: Science Outcomes and Future Prospects</h3>
+                    <span class="mono">30 January 2026 · U. R. Rao Satellite Centre (URSC), Bengaluru, India · Poster</span>
                     <p>
-                        <strong>Journal:</strong> Journal of Astrophysics and Astronomy (Springer)
+                        Presented a poster titled
+                        <span class="poster-title">“Exploring the Western Outskirts of the Small Magellanic Cloud: Tracing Foreground and SMC Stars with UVIT”</span>,
+                        co-authored with Sipra Hota, Prasanta Kumar Nayak, and Annapurni Subramaniam.
                     </p>
-
-                    <p>
-                        <strong>Status:</strong> Manuscript in Preparation · 3rd Author (reviewing draft)
-                    </p>
-
-                    <p>
-                        <strong>Focus:</strong> UV stellar populations in the western outskirts of the Small Magellanic Cloud.
-                    </p>
-
-                    <p>
-                        <strong>Authors:</strong> Ayush Singh · Sipra Hota · Prasanta Kumar Nayak · Annapurni Subramaniam
-                    </p>
+                    <p><a href="singh_ayush_conference.pdf" target="_blank" rel="noopener noreferrer">View Poster</a></p>
                 </div>
-
-                <div class="publication-card">
-                    <span class="publication-tag">Manuscript in Preparation</span>
-
-                    <h3>Dark Matter–Baryon Interactions in the Hot Halo Gas of the Milky Way</h3>
-
-                    <p>
-                        <strong>Status:</strong> In progress
-                    </p>
-
-                    <p>
-                        <strong>Focus:</strong> Upper limits on the dark matter–baryon scattering cross section derived from the thermal properties of the Milky Way's circumgalactic medium, across four velocity-dependent interaction models.
-                    </p>
-
-                    <p>
-                        <strong>Authors:</strong> Divya Sachdeva · Ayush Singh
-                    </p>
+                <div class="pub-note">
+                    <h3>Papers in the making</h3>
+                    <p>A few manuscripts are quietly taking shape on my desk, drafted, redrafted, and argued over with patient advisors. My hope is to see at least one of them in print before the summer of 2027. Until then, this space is keeping a seat warm for them.</p>
                 </div>
-
-                <div class="publication-card">
-                    <span class="publication-tag">Conference Presentation</span>
-
-                    <h3>A Decade of AstroSat Observations</h3>
-
-                    <p>
-                        <strong>Date:</strong> January 2026
-                    </p>
-
-                    <p>
-                        <strong>Host:</strong> U R Rao Satellite Centre (URSC), Bengaluru, India
-                    </p>
-
-                    <p>
-                        Presented a poster titled:
-                        <em>“Exploring the Western Outskirts of the Small Magellanic Cloud: Tracing Foreground and SMC Stars with UVIT”</em>
-                    </p>
-
-                    <p>
-                        Co-authored with Sipra Hota, Prasanta Kumar Nayak, and Annapurni Subramaniam.
-                    </p>
-
-                    <p>
-        <strong>Poster:</strong>
-        <a href="singh_ayush_conference.pdf" target="_blank" rel="noopener noreferrer">
-            View Poster
-        </a>
-    </p>
-
-                </div>
-
             </div>
         </section>
 
         <!-- WORKSHOPS -->
-        <section id="workshops" class="tab-pane">
+        <section id="workshops" class="page-section">
             <div class="section-header">
+                <span class="mono">05 · Workshops</span>
                 <h2>Workshops &amp; Summer Courses</h2>
             </div>
-
-            <div class="abstract-block">
-                <div class="abstract-meta">
-                    <span class="mono">June 2025 · 10 days</span>
-                    <span class="mono">Kodaikanal, India · On-site</span>
-                </div>
-
-                <h3>KSO Summer School, Indian Institute of Astrophysics</h3>
-
-                <p>
-                    Participated in hands-on sessions on astronomy, including data cleaning and basic analysis techniques.
-                </p>
-
-                <p>
-                    Attended lectures spanning multiple branches of astronomy, including general relativity, planetary science, solar studies, stellar evolution, and active galactic nuclei.
-                </p>
+            <div class="section-body">
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">June 2025 · 10 days</span><span class="mono mode">On-site</span></div>
+                    <h3>KSO Summer School</h3>
+                    <div class="entry-org">
+                        <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Astrophysics</a> · Kodaikanal, India
+                    </div>
+                    <p class="entry-summary">Hands-on astronomy sessions on data cleaning and analysis, with lectures across many branches of astronomy.</p>
+                    <details class="work-details">
+                        <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
+                        <div class="details-body">
+                            <p>Participated in hands-on sessions on astronomy, including data cleaning and basic analysis techniques.</p>
+                            <p>Attended lectures spanning multiple branches of astronomy, including general relativity, planetary science, solar studies, stellar evolution, and active galactic nuclei.</p>
+                            <p><a href="https://drive.google.com/file/d/1IoYhZNj0HCtg9U2k3RTKqS5vdyjZFNYe/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Certificate</a></p>
+                        </div>
+                    </details>
+                </article>
             </div>
         </section>
 
-
-
-<!-- COURSEWORK -->
-<section id="coursework" class="tab-pane">
-    <div class="section-header">
-        <h2>Coursework</h2>
-        <p class="section-description">
-            University coursework and independent study in theoretical physics.
-        </p>
-    </div>
-
-    <div class="coursework-layout">
-
-        <!-- BOX 1: CORE PHYSICS -->
-        <div class="data-group">
-            <div class="group-heading">
-                <span class="group-number">01</span>
-                <div>
-                    <h3>Core Physics</h3>
-                    <p class="group-subtitle">THEORY · GPA</p>
-                </div>
-            </div>
-
-            <ul class="course-list">
-                <li><span>Mathematical Methods</span><span class="course-status">Ongoing</span></li>
-                <li><span>Electrodynamics</span><span class="course-status">Ongoing</span></li>
-                <li><span>Classical Mechanics</span><span class="course-status">Ongoing</span></li>
-                <li><span>Quantum Mechanics II</span><span class="course-status">Ongoing</span></li>
-                <li><span>Modern Computational Techniques and Programming</span><span class="course-status">Ongoing</span></li>
-                <li><span>Quantum Physics &amp; Applications</span><span class="gpa">10.0</span></li>
-                <li><span>Mathematical Physics II (MP-II)</span><span class="gpa">10.0</span></li>
-                <li><span>Mathematical Physics I (MP-I)</span><span class="gpa">8.0</span></li>
-                <li><span>Statistical Mechanics</span><span class="gpa">8.0</span></li>
-                <li><span>Classical Dynamics</span><span class="gpa">10.0</span></li>
-                <li><span>Thermal Physics</span><span class="gpa">10.0</span></li>
-                <li><span>Mechanics</span><span class="gpa">10.0</span></li>
-                <li><span>Solid State Physics</span><span class="gpa">9.0</span></li>
-                <li><span>Experimental Techniques</span><span class="gpa">9.0</span></li>
-                <li><span>Advanced Experimental Techniques</span><span class="gpa">10.0</span></li>
-                <li><span>Digital Systems &amp; Applications</span><span class="gpa">10.0</span></li>
-                <li><span>Electricity &amp; Magnetism</span><span class="gpa">9.0</span></li>
-                <li><span>Waves &amp; Optics</span><span class="gpa">9.0</span></li>
-                <li><span>Physics</span><span class="gpa">8.0</span></li>
-            </ul>
-        </div>
-
-        <!-- BOX 2: PHYSICS LABORATORIES -->
-        <div class="data-group">
-            <div class="group-heading">
-                <span class="group-number">02</span>
-                <div>
-                    <h3>Physics Laboratories</h3>
-                    <p class="group-subtitle">EXPERIMENTAL · GPA</p>
-                </div>
-            </div>
-
-            <ul class="course-list">
-                <li><span>Modern Computational Techniques and Programming Lab</span><span class="course-status">Ongoing</span></li>
-                <li><span>Statistical Mechanics Lab</span><span class="gpa">9.0</span></li>
-                <li><span>Advanced Experimental Techniques Lab</span><span class="gpa">9.0</span></li>
-                <li><span>Solid State Physics Lab</span><span class="gpa">9.0</span></li>
-                <li><span>Experimental Techniques Lab</span><span class="gpa">10.0</span></li>
-                <li><span>Mathematical Physics Lab</span><span class="gpa">9.0</span></li>
-                <li><span>Thermal Physics Lab</span><span class="gpa">9.0</span></li>
-                <li><span>Digital Systems &amp; Applications Lab</span><span class="gpa">9.0</span></li>
-                <li><span>Classical Dynamics Lab</span><span class="gpa">10.0</span></li>
-                <li><span>Mechanics Lab</span><span class="gpa">9.0</span></li>
-                <li><span>Electricity &amp; Magnetism Lab</span><span class="gpa">9.0</span></li>
-                <li><span>Waves &amp; Optics Lab</span><span class="gpa">9.0</span></li>
-                <li><span>Physics Lab</span><span class="gpa">8.0</span></li>
-            </ul>
-        </div>
-
-<!-- BOX 3: COSMOLOGY BOOKS -->
-<article class="data-group learning-card">
-    <div class="group-heading">
-        <span class="group-number">03</span>
-        <div>
-            <h3>Cosmology &amp; Astrophysics</h3>
-            <p class="group-subtitle">BOOKS · INDEPENDENT STUDY</p>
-        </div>
-    </div>
-
-    <div class="learning-entry">
-        <span class="learning-status completed">Completed</span>
-        <h4>Introduction to Cosmology</h4>
-        <p class="learning-instructor">Barbara Ryden</p>
-        <p class="learning-description">
-            Completed a textbook-based study of the fundamentals of
-            cosmology, including the expansion of the universe,
-            cosmological models, and observational evidence.
-        </p>
-    </div>
-
-    <div class="learning-entry">
-        <span class="learning-status reading">Reading</span>
-        <h4>Modern Cosmology</h4>
-        <p class="learning-instructor">Scott Dodelson</p>
-        <p class="learning-description">
-            Exploring the theoretical foundations of modern cosmology,
-            including cosmological perturbations, structure formation,
-            and the large-scale evolution of the universe.
-        </p>
-    </div>
-</article>
-
-<!-- BOX 4: QUANTUM FIELD THEORY -->
-<article class="data-group learning-card">
-    <div class="group-heading">
-        <span class="group-number">04</span>
-        <div>
-            <h3>Quantum Field Theory</h3>
-            <p class="group-subtitle">LECTURE NOTES · SELF-STUDY</p>
-        </div>
-    </div>
-
-    <div class="learning-entry">
-        <span class="learning-status reading">Reading</span>
-        <h4>Quantum Field Theory Lecture Notes</h4>
-        <p class="learning-instructor">
-            Prof. David Tong · University of Cambridge
-        </p>
-        <p class="learning-description">
-            Working through lecture notes on quantum field theory,
-            developing an understanding of relativistic fields,
-            field quantization, and the connection between quantum
-            mechanics and particle physics.
-        </p>
-    </div>
-
-    <p class="learning-footnote">
-        Independent study using university lecture notes.
-    </p>
-</article>
-
-<!-- BOX 5: GENERAL RELATIVITY -->
-<article class="data-group learning-card">
-    <div class="group-heading">
-        <span class="group-number">05</span>
-        <div>
-            <h3>General Relativity</h3>
-            <p class="group-subtitle">MIT OPENCOURSEWARE · 8.962</p>
-        </div>
-    </div>
-
-    <div class="learning-entry">
-        <span class="learning-status reading">Stopped from july 2026</span>
-        <h4>General Relativity</h4>
-        <p class="learning-instructor">Prof. Scott Hughes</p>
-        <p class="learning-description">
-            Studying spacetime geometry, curvature, and Einstein's
-            description of gravity through MIT course lectures and
-            accompanying materials.
-        </p>
-    </div>
-
-    <div class="learning-progress">
-        <div class="learning-progress-label">
-            <span>Video lectures</span>
-            <strong>12 / 25</strong>
-        </div>
-        <div class="learning-progress-track">
-            <div class="learning-progress-fill" style="width:48%"></div>
-         </div>
-        <p class="learning-progress-note">48% completed · July 2026</p>
-    </div>
-
-    <a class="learning-link"
-       href="https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/"
-       target="_blank" rel="noopener noreferrer">
-        Explore MIT course <span>↗</span>
-    </a>
-</article>
-
-<!-- BOX 6: ADVANCED QUANTUM MECHANICS -->
-<article class="data-group learning-card">
-    <div class="group-heading">
-        <span class="group-number">06</span>
-        <div>
-            <h3>Advanced Quantum Mechanics</h3>
-            <p class="group-subtitle">MIT OPENCOURSEWARE · 8.06</p>
-        </div>
-    </div>
-
-    <div class="learning-entry">
-        <span class="learning-status reading">Stopped from july 2026 </span>
-        <h4>Quantum Physics III</h4>
-        <p class="learning-instructor">Prof. Barton Zwiebach</p>
-        <p class="learning-description">
-            Studying advanced quantum mechanics through MIT lectures,
-            including perturbation theory, atomic structure, quantum
-            dynamics, and scattering theory.
-        </p>
-    </div>
-
-    <div class="learning-progress">
-        <div class="learning-progress-label">
-            <span>Lectures completed</span>
-            <strong>10 completed</strong>
-        </div>
-        <div class="learning-progress-track">
-            <div class="learning-progress-fill" style="width:62.5%"></div>
-        </div>
-        <p class="learning-progress-note">
-            Progress recorded · July 2026
-        </p>
-    </div>
-
-    <a class="learning-link"
-       href="https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/"
-       target="_blank" rel="noopener noreferrer">
-        Explore MIT course <span>↗</span>
-    </a>
-</article>
-</section>
-        <!-- SKILLS -->
-        <section id="skills" class="tab-pane">
+        <!-- COURSEWORK -->
+        <section id="coursework" class="page-section">
             <div class="section-header">
+                <span class="mono">06 · Coursework</span>
+                <h2>Coursework</h2>
+            </div>
+            <div class="section-body">
+                <h3 class="sub-heading">Currently Working Through · Self-Study</h3>
+                <ul class="study-list">
+                    <li><span class="study-name">Introduction to Cosmology</span><span class="study-source">Barbara Ryden</span></li>
+                    <li><span class="study-name">Modern Cosmology</span><span class="study-source">Scott Dodelson</span></li>
+                    <li><span class="study-name">Quantum Field Theory Lecture Notes</span><span class="study-source">David Tong · University of Cambridge</span></li>
+                    <li><span class="study-name">General Relativity (8.962)</span><span class="study-source"><a href="https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/" target="_blank" rel="noopener noreferrer">MIT OpenCourseWare</a> · Scott Hughes</span></li>
+                    <li><span class="study-name">Quantum Physics III (8.06)</span><span class="study-source"><a href="https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/" target="_blank" rel="noopener noreferrer">MIT OpenCourseWare</a> · Barton Zwiebach</span></li>
+                </ul>
+
+                <h3 class="sub-heading">Theory</h3>
+                <p class="course-institution">Integrated M.Sc. Physics · Birla Institute of Technology, Mesra</p>
+                <ul class="course-columns">
+                    <li>Mechanics</li>
+                    <li>Classical Mechanics</li>
+                    <li>Classical Dynamics</li>
+                    <li>Quantum Mechanics I</li>
+                    <li>Quantum Mechanics II</li>
+                    <li>Quantum Physics &amp; Applications</li>
+                    <li>Statistical Mechanics</li>
+                    <li>Thermal Physics</li>
+                    <li>Mathematical Physics I</li>
+                    <li>Mathematical Physics II</li>
+                    <li>Mathematical Physics III</li>
+                    <li>Mathematical Methods</li>
+                    <li>Electricity &amp; Magnetism</li>
+                    <li>Electrodynamics</li>
+                    <li>Special Relativity</li>
+                    <li>Waves &amp; Optics</li>
+                    <li>Solid State Physics</li>
+                    <li>Experimental Techniques</li>
+                    <li>Advanced Experimental Techniques</li>
+                    <li>Digital Systems &amp; Applications</li>
+                    <li>Computational Physics</li>
+                    <li>Modern Computational Techniques and Programming</li>
+                    <li>Artificial Intelligence</li>
+                    <li>Physics</li>
+                </ul>
+
+                <h3 class="sub-heading">Laboratories</h3>
+                <p class="course-institution">Integrated M.Sc. Physics · Birla Institute of Technology, Mesra</p>
+                <ul class="course-columns">
+                    <li>Mechanics Lab</li>
+                    <li>Classical Dynamics Lab</li>
+                    <li>Thermal Physics Lab</li>
+                    <li>Statistical Mechanics Lab</li>
+                    <li>Mathematical Physics Lab</li>
+                    <li>Electricity &amp; Magnetism Lab</li>
+                    <li>Waves &amp; Optics Lab</li>
+                    <li>Solid State Physics Lab</li>
+                    <li>Experimental Techniques Lab</li>
+                    <li>Advanced Experimental Techniques Lab</li>
+                    <li>Digital Systems &amp; Applications Lab</li>
+                    <li>Modern Computational Techniques and Programming Lab</li>
+                    <li>Physics Lab</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="page-section">
+            <div class="section-header">
+                <span class="mono">07 · Skills</span>
                 <h2>Skills &amp; Tools</h2>
             </div>
-
-            <div class="data-grid">
-
-                <div class="data-group">
-                    <h3>Programming Languages</h3>
-                    <p>
-                        Python · MATLAB · C · C++<br>
-                        LaTeX · Linux Shell Scripting
-                    </p>
-                </div>
-
-                <div class="data-group">
-                    <h3>Scientific Computing</h3>
-                    <p>
-                        NumPy · SciPy · Pandas<br>
-                        AstroPy · Astroquery<br>
-                        JAX · GPU/CPU-accelerated computing<br>
-                        Numerical Techniques
-                    </p>
-                </div>
-
-                <div class="data-group">
-                    <h3>Bayesian Inference</h3>
-                    <p>
-                        Hierarchical Bayesian Modeling<br>
-                        BlackJAX · MCMC · Nested Sampling<br>
-                        Differentiable Probabilistic Inference
-                    </p>
-                </div>
-
-                <div class="data-group">
-                    <h3>Data Visualization</h3>
-                    <p>
-                        Matplotlib · Scientific Plotting<br>
-                        Data Interpretation &amp; Analysis
-                    </p>
-                </div>
-
-                <div class="data-group">
-                    <h3>Astronomical Data Analysis</h3>
-                    <p>
-                        SAO DS9 · Aladin Sky Atlas<br>
-                        TOPCAT · IRAF · DAOPHOT<br>
-                        CCDLAB · GLUE
-                    </p>
-                </div>
-
-                <div class="data-group">
-                    <h3>Catalogs &amp; Survey Data</h3>
-                    <p>
-                        Gaia DR3<br>
-                        AstroSat / UVIT<br>
-                        Multiwavelength Survey Data
-                    </p>
-                </div>
-
-                <div class="data-group">
-                    <h3>Modeling &amp; Simulations</h3>
-                    <p>
-                        Stellar Evolution Models (PARSEC)<br>
-                        Computational Astrophysics<br>
-                        Numerical Modelling
-                    </p>
-                </div>
-
-                <div class="data-group">
-                    <h3>Languages</h3>
-                    <p>
-                        Hindi (Native) · Maithili (Native)<br>
-                        English (C1) · German (Beginner)
-                    </p>
-                </div>
-
+            <div class="section-body">
+                <ul class="skill-list">
+                    <li><h3>Programming Languages &amp; Tools</h3><p>Python · C · C++ · MATLAB · Linux Shell Scripting · LaTeX · Git/GitHub</p></li>
+                    <li><h3>Scientific &amp; Numerical Computing</h3><p>NumPy · SciPy · Pandas · Matplotlib · SymPy · AstroPy · Astroquery · Numerical Integration · Differential Equations · Root Finding Techniques</p></li>
+                    <li><h3>High-Performance Computing</h3><p>JAX · GPU-Accelerated Computing (CUDA) · DIRAC HPC Cluster Execution · Parallel Workflows</p></li>
+                    <li><h3>Bayesian Inference &amp; Statistics</h3><p>Hierarchical Bayesian Modeling · Differentiable Probabilistic Inference · BlackJAX · MCMC · Nested Sampling · Likelihood Formulation · Gaussian Mixture Models · Kernel Density Estimation</p></li>
+                    <li><h3>Cosmology &amp; Gravitation Methods</h3><p>BAO Cosmological Constraints · Dynamical Dark Energy (w₀, wₐ) · Dark-Siren H₀ Inference (CHIMERA) · Dark Matter–Baryon Scattering Constraints</p></li>
+                    <li><h3>Astronomical Data Analysis</h3><p>SAO DS9 · Aladin Sky Atlas · TOPCAT · IRAF (photometry) · DAOPHOT (PSF fitting) · CCDLAB (FITS reduction) · GLUE · Catalog Cross-Matching · Isochrone Fitting</p></li>
+                    <li><h3>Catalogs &amp; Survey Data</h3><p>Gaia DR3 · AstroSat/UVIT · GLADE+ · DESI DR2 BAO · LIGO/Virgo Strain Data</p></li>
+                    <li><h3>Modeling &amp; Simulations</h3><p>Stellar Evolution (PARSEC) · CLOUDY (Photoionization &amp; Gas Luminosity)</p></li>
+                    <li><h3>Languages</h3><p>Hindi (Native) · Maithili (Native) · English (C1) · German (Beginner)</p></li>
+                </ul>
             </div>
         </section>
 
-        <!-- HONORS & VOLUNTEERING -->
-        <section id="honors" class="tab-pane">
+        <!-- EXTRACURRICULAR -->
+        <section id="extracurricular" class="page-section">
             <div class="section-header">
-                <h2>Honors, Awards &amp; Volunteering</h2>
+                <span class="mono">08 · Beyond Research</span>
+                <h2>Leadership, Service &amp; Outreach</h2>
             </div>
+            <div class="section-body">
 
-            <h3 style="margin-bottom: 0.5rem;">Honors &amp; Awards</h3>
-            <ul class="plain-list">
-                <li>
-                    <span class="li-dot"></span>
-                    <div class="li-body">
-                        <h3>Branch Topper Award</h3>
-                        <span class="mono">Birla Institute of Technology, Mesra </span>
-                        <p>Received a cash prize of INR 15,000 for securing the highest academic rank in the Physics branch during the 2nd–6th semesters, recognizing consistent academic excellence and top departmental performance.</p>
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">Aug 2024 — Present</span></div>
+                    <h3>Head Student Coordinator — Departmental Events</h3>
+                    <div class="entry-org">
+                        Department of Physics · Birla Institute of Technology, Mesra
                     </div>
-                </li>
-                <li>
-                    <span class="li-dot"></span>
-                    <div class="li-body">
-                        <h3>BIT NISHAN Business Competition Award</h3>
-                        <span class="mono">Birla Institute of Technology, Mesra</span>
-                        <p>Won an INR 10,000 award for a biogas-plant project developed as part of research work under Dr. Rajeev Kumar, Department of Mechanical Engineering.</p>
-                    </div>
-                </li>
-            </ul>
+                    <p class="entry-summary">Lead the organisation of the department's Freshers' Welcome and Senior Farewell for 150+ students and faculty members.</p>
+                    <details class="work-details">
+                        <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
+                        <div class="details-body">
+                            <ul>
+                                <li>Led the organisation and execution of departmental Freshers' Welcome (Batches 2024–2026) and Senior Farewell (2024–2025), coordinating directly with faculty and supervising student volunteers.</li>
+                                <li>Managed budgets, logistics, schedules, stage management, cultural programming, and technical setup for events involving 150+ students and faculty members.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </article>
 
-            <div class="rule" style="margin: 3rem 0 2.5rem;"><span>Volunteer Experience</span></div>
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">Jan 2026</span></div>
+                    <h3>Student Coordinator — Special Academic Initiatives</h3>
+                    <div class="entry-org">
+                        <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Astrophysics</a>
+                    </div>
+                    <p class="entry-summary">Conceived and led a first-of-its-kind, institute-funded field trip to the Vainu Bappu Observatory for the entire IIA intern cohort.</p>
+                    <details class="work-details">
+                        <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
+                        <div class="details-body">
+                            <ul>
+                                <li>As an IIA intern, conceived, initiated, and led a fully institute-funded one-day observational field trip to the Vainu Bappu Observatory for the entire intern cohort, a first-of-its-kind initiative at IIA.</li>
+                                <li>Personally coordinated with IIA administration and observatory staff, securing institutional approvals and managing all logistical and transportation arrangements.</li>
+                            </ul>
+                            <p><a href="https://drive.google.com/file/d/1j6ZBIKtbZS8uElgBN34ThLjRMJDBPGQV/view?usp=sharing" target="_blank" rel="noopener noreferrer">Details</a></p>
+                        </div>
+                    </details>
+                </article>
 
-            <ul class="plain-list">
-                <li>
-                    <span class="li-dot"></span>
-                    <div class="li-body">
-                        <h3>Volunteer for Rural Development, Unnat Bharat Abhiyan (UBA)</h3>
-                        <span class="mono">August 2024 — December 2025 · Coordinator: Dr. Rajeev Kumar, Mechanical Department </span>
-                        <p>Contributed to rural development initiatives under UBA, supporting projects focused on infrastructure, sanitation, and education in rural communities. Developed leadership, problem-solving, teamwork, and community engagement skills through active participation in field-based development activities.</p>
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">Aug 2024 — Dec 2025</span></div>
+                    <h3>Student Lead &amp; Rural Community Outreach Volunteer</h3>
+                    <div class="entry-org">
+                        <a href="https://unnatbharatabhiyan.gov.in/" target="_blank" rel="noopener noreferrer">Unnat Bharat Abhiyan (UBA), Government of India</a>
                     </div>
-                </li>
-                <li>
-                    <span class="li-dot"></span>
-                    <div class="li-body">
-                        <h3>Freshers' Welcome, Department of Physics</h3>
-                        <span class="mono">Organizing Committee · Batches of 2024 &amp; 2025</span>
-                        <p>Led event planning and coordination, managing logistics, student participation, and on-ground arrangements in collaboration with faculty and volunteers.</p>
-                    </div>
-                </li>
-                <li>
-                    <span class="li-dot"></span>
-                    <div class="li-body">
-                        <h3>Farewell Event, Department of Physics</h3>
-                        <span class="mono">Organizing Committee · 2024 &amp; 2025</span>
-                        <p>Led planning and coordination of farewell events, managing logistics, activities, and student participation.</p>
-                    </div>
-                </li>
-            </ul>
+                    <p class="entry-summary">Led outreach in adopted rural villages on biogas plant operation, organic waste management, and modern agro-technologies.</p>
+                    <details class="work-details">
+                        <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
+                        <div class="details-body">
+                            <ul>
+                                <li>Spearheaded grassroots community outreach in adopted rural villages, educating local farmers and residents on consumption-scale biogas plant operation, organic waste management, and modern agro-technologies.</li>
+                                <li>Conducted interactive field demonstrations to promote sustainable rural energy solutions, sanitation improvements, and agricultural resource optimization.</li>
+                            </ul>
+                            <p><span class="meta-pill">Coordinator:</span> <a href="https://bitmesra.ac.in/Show_profile/474455354E427932535479684B6D654F4D2F42506C513D3D" target="_blank" rel="noopener noreferrer">Rajeev Kumar</a></p>
+                        </div>
+                    </details>
+                </article>
 
-            <div class="rule" style="margin: 3rem 0 2.5rem;"><span>Interests</span></div>
-            <p style="opacity: 0.85;">Wildlife · Philosophy · Politics · Debate</p>
+            </div>
         </section>
 
-        <!-- CONTACT -->
+        <!-- CONTACT (original markup; only a note added after the BIT e-mail) -->
         <section id="contact" class="tab-pane">
             <div class="section-header">
                 <h2>Contact</h2>
@@ -2183,7 +910,7 @@
                         <span class="mono">E-Mail</span>
 
                         <a href="mailto:iph10004.23@bitmesra.ac.in">
-                            iph10004.23@bitmesra.ac.in
+                            iph10004.23@bitmesra.ac.in <span class="email-note">(valid till June 2030)</span>
                         </a>
 
                         <a href="mailto:ayushacasingh@gmail.com">
@@ -2272,39 +999,137 @@
             </ul>
         </section>
 
-        <p class="mono" style="margin-top:4rem; opacity:0.6;">
-            Last Updated · September 2026
-        </p>
+</main>
 
-    </main>
 
+<footer>
+    <span class="mono">Last Updated · December 2026</span>
+    <p>First-screen image: <a href="https://esahubble.org/images/heic0406a/" target="_blank" rel="noopener noreferrer">Hubble Ultra Deep Field</a>. Credit: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+    <p>
+        About the clock in the corner: as you scroll down, it runs backwards from today to about one second after the Big Bang.
+        It uses flat ΛCDM with radiation, matter and a cosmological constant (Planck 2018: H₀ = 67.4 km/s/Mpc, Ωm = 0.315, Ωr ≈ 9.1 × 10⁻⁵),
+        integrating t(a) = ∫ da / (a H(a)) numerically. It ignores the finer physics of the first few seconds. A toy clock, but an honest one.
+    </p>
+</footer>
+
+<div class="cosmic-clock" aria-hidden="true">
+    <div><span class="z">z = 0.00</span></div>
+    <div class="t">13.79 Gyr · now</div>
+    <div class="epoch">Today · you are here</div>
+    <div class="bar"><i></i></div>
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const navButtons = document.querySelectorAll('.nav-btn');
-        const tabPanes   = document.querySelectorAll('.tab-pane');
+(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        navButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                navButtons.forEach(b => b.classList.remove('active'));
-                tabPanes.forEach(p => p.classList.remove('active'));
+    /* ---------- Cosmic clock: flat ΛCDM with radiation, matter and Λ ---------- */
+    const GYR_S = 3.15576e16, YR_S = 3.15576e7;
+    const h = 0.674, H0 = 100 * h / 977.792;          // 1/Gyr
+    const Or = 9.14e-5, Om = 0.315, OL = 1 - Om - Or;
+    const Hof = a => H0 * Math.sqrt(Or / a ** 4 + Om / a ** 3 + OL);
 
-                btn.classList.add('active');
+    // Cumulative age table t(a) on a log grid (trapezoid in ln a)
+    const N = 6000, lnA0 = Math.log(1e-12);
+    const lnA = new Float64Array(N), lnT = new Float64Array(N);
+    let t = Math.exp(2 * lnA0) / (2 * H0 * Math.sqrt(Or));   // radiation-dominated start
+    for (let i = 0; i < N; i++) {
+        lnA[i] = lnA0 + (0 - lnA0) * i / (N - 1);
+        if (i > 0) {
+            const d = lnA[i] - lnA[i - 1];
+            t += 0.5 * d * (1 / Hof(Math.exp(lnA[i - 1])) + 1 / Hof(Math.exp(lnA[i])));
+        }
+        lnT[i] = Math.log(t);
+    }
+    const t0 = Math.exp(lnT[N - 1]);                         // age today, Gyr
+    const aOfT = tg => {                                     // invert by bisection + lerp
+        const x = Math.log(tg);
+        if (x >= lnT[N - 1]) return 1;
+        let lo = 0, hi = N - 1;
+        while (hi - lo > 1) { const m = (lo + hi) >> 1; if (lnT[m] < x) lo = m; else hi = m; }
+        const f = (x - lnT[lo]) / (lnT[hi] - lnT[lo]);
+        return Math.exp(lnA[lo] + f * (lnA[hi] - lnA[lo]));
+    };
 
-                const target = document.getElementById(btn.getAttribute('data-target'));
-                if (target) {
-                    void target.offsetWidth;
-                    target.classList.add('active');
-                }
+    const tRec = 380000 / 1e9;          // Gyr, recombination
+    const tEnd = 1 / GYR_S;             // 1 second, Gyr
+    const timeAt = f => f <= 0.8
+        ? Math.exp(Math.log(t0) + (Math.log(tRec) - Math.log(t0)) * (f / 0.8))
+        : Math.exp(Math.log(tRec) + (Math.log(tEnd) - Math.log(tRec)) * ((f - 0.8) / 0.2));
 
-                if (window.innerWidth <= 768) {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-            });
-        });
-    });
+    const sup = n => String(n).replace(/[-0-9]/g, c => '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'['-0123456789'.indexOf(c)]);
+    const fmtZ = z => z < 10 ? z.toFixed(2) : z < 100 ? z.toFixed(1) : z < 1e5 ? Math.round(z).toLocaleString('en-US')
+        : (() => { const e = Math.floor(Math.log10(z)); return `${(z / 10 ** e).toFixed(1)} × 10${sup(e)}`; })();
+    const fmtT = tg => {
+        const s = tg * GYR_S, yr = s / YR_S;
+        if (s < 120) return `${s.toFixed(1)} seconds`;
+        if (s < 7200) return `${Math.round(s / 60)} minutes`;
+        if (yr < 2) return `${Math.round(s / 86400).toLocaleString('en-US')} days`;
+        if (yr < 1e6) return `${Math.round(yr).toLocaleString('en-US')} years`;
+        if (yr < 1e9) return `${Math.round(yr / 1e6)} Myr`;
+        return `${tg.toFixed(2)} Gyr`;
+    };
+    const epoch = (z, tg) => {
+        const s = tg * GYR_S;
+        if (z < 0.02) return 'Today · you are here';
+        if (z < 0.3)  return 'Dark energy dominates';
+        if (z < 0.65) return 'Expansion starts accelerating';
+        if (z < 1)    return 'Expansion still slowing';
+        if (z < 3)    return 'Cosmic Noon';
+        if (z < 6)    return 'Young galaxies';
+        if (z < 20)   return 'Cosmic Dawn · first stars';
+        if (z < 1050) return 'Cosmic Dark Ages';
+        if (z < 1150) return 'Recombination · CMB released';
+        if (z < 3400) return 'Photon–baryon plasma';
+        if (s > 1200) return 'Radiation era';
+        if (s > 180)  return 'Big Bang Nucleosynthesis';
+        if (s > 3)    return 'Electron–positron annihilation';
+        return 'Neutrinos decouple · ~1 s';
+    };
+
+    const clock = document.querySelector('.cosmic-clock');
+    const zEl = clock.querySelector('.z'), tEl = clock.querySelector('.t'),
+          eEl = clock.querySelector('.epoch'), bar = clock.querySelector('.bar i');
+    const hero = document.querySelector('.hero');
+
+    /* ---------- Tabs follow the scroll ---------- */
+    const tabs = Array.from(document.querySelectorAll('.topnav a.tab'));
+    const sections = tabs.map(tb => document.querySelector(tb.getAttribute('href'))).filter(Boolean);
+    let lastActive = null;
+
+    const update = () => {
+        const start = hero.offsetHeight * 0.6;
+        const end = document.documentElement.scrollHeight - window.innerHeight;
+        const f = Math.min(1, Math.max(0, (window.scrollY - start) / Math.max(1, end - start)));
+        const tg = timeAt(f);
+        const z = f <= 0.001 ? 0 : Math.max(0, 1 / aOfT(tg) - 1);
+        zEl.textContent = `z = ${fmtZ(z)}`;
+        tEl.textContent = f <= 0.001 ? `${t0.toFixed(2)} Gyr · now`
+                        : f >= 0.999 ? '≈ 1 second after the Big Bang'
+                        : `${fmtT(tg)} after the Big Bang`;
+        eEl.textContent = epoch(z, tg);
+        bar.style.width = `${(f * 100).toFixed(1)}%`;
+        clock.classList.toggle('visible', window.scrollY > start);
+
+        const marker = window.innerHeight * 0.35;
+        let current = null;
+        for (const s of sections) if (s.getBoundingClientRect().top <= marker) current = s;
+        if (window.scrollY >= end - 2) current = sections[sections.length - 1];
+        const id = current ? current.id : null;
+        if (id !== lastActive) {
+            lastActive = id;
+            tabs.forEach(tb => tb.classList.toggle('active', tb.getAttribute('href') === '#' + id));
+            const a = tabs.find(tb => tb.classList.contains('active'));
+            if (a) a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        }
+    };
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(() => { update(); ticking = false; }); ticking = true; }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+})();
 </script>
-
 </body>
 </html>
