@@ -21,12 +21,12 @@
                           readable: 0 = picture at full strength, 1 = hidden.
            ===================================================================== */
         :root {
-            --page-color: #E2D5BE;   /* dry soil / sand */
+            --page-color: #F5F7FA;   /* soft blue-grey */
             --page-image: none;
             --page-veil:  0.86;
             /* dusty grain texture layered over the colour */
-            --page-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.25 0 0 0 0 0.14 0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-                          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.30 0 0 0 0 0.18 0 0 0 0.35 -0.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+            --page-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.36 0 0 0 0 0.42 0 0 0 0.22 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+                          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.40 0 0 0 0 0.45 0 0 0 0 0.52 0 0 0 0.12 -0.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
         }
 
         :root {
@@ -51,7 +51,7 @@
             background-color: var(--page-color);
             color: var(--ink);
             font-family: var(--font-sans);
-            font-size: 1.0625rem;
+            font-size: 1.15rem;
             line-height: 1.7;
             font-weight: 450;
             -webkit-font-smoothing: antialiased;
@@ -100,7 +100,7 @@
         }
         .hero-inner {
             position: relative; z-index: 1;
-            width: 100%; max-width: 1080px;
+            width: 100%; max-width: 1320px;
             margin: 0 auto; padding: 3.2rem 2rem 5.8rem;
             display: grid; grid-template-columns: 1fr auto; gap: 2rem 3rem; align-items: center;
         }
@@ -126,6 +126,7 @@
             font-weight: 400; line-height: 1.45; max-width: 640px;
             padding-left: 1.2rem; border-left: 2px solid #8A9BE0;
             color: #FFFFFF; margin-bottom: 1.6rem;
+            text-align: justify; hyphens: auto;
         }
         .hero-boxes { display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start; max-width: 720px; }
         .hero-box {
@@ -136,7 +137,6 @@
             backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
         }
         .hero-box .mono { color: var(--gold); white-space: nowrap; min-width: 6.5rem; }
-        .hero-box.seeking { border-color: rgba(200, 169, 110, 0.45); }
         .hero-photo {
             width: 240px; height: 240px; border-radius: 50%; overflow: hidden;
             border: 1px solid rgba(233, 228, 216, 0.25);
@@ -159,7 +159,7 @@
             border-bottom: 1px solid var(--faint);
         }
         .topnav-inner {
-            max-width: 1080px; margin: 0 auto; height: 100%; padding: 0 2rem;
+            max-width: 1320px; margin: 0 auto; height: 100%; padding: 0 2rem;
             display: flex; align-items: center; gap: 2rem;
         }
         .topnav .home-link { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
@@ -177,16 +177,26 @@
         .topnav a.tab.active { color: var(--accent); background: rgba(52, 71, 143, 0.08); font-weight: 500; }
 
         /* ================= At a glance ================= */
-        .glance { max-width: 1080px; margin: 0 auto; padding: 4.5rem 2rem 0; }
+        .glance { max-width: 1320px; margin: 0 auto; padding: 4.5rem 2rem 0; }
         .glance-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--faint); }
         .glance-grid div { padding: 1.1rem 1.2rem 1.1rem 0; border-bottom: 1px solid var(--faint); }
         .glance-grid .mono { display: block; margin-bottom: 0.15rem; }
         .glance-grid .val { font-family: var(--font-serif); font-size: 1.3rem; }
+        .degree-note {
+            margin-top: 1.2rem; padding: 0.8rem 1rem;
+            border-left: 3px solid var(--accent); background: var(--link-band);
+            color: var(--accent-dk); font-size: 0.98rem; line-height: 1.6;
+        }
+        .degree-note .star { color: var(--accent); margin-right: 0.3rem; }
+        .degree-note { scroll-margin-top: 5rem; }
+        .degree-note:target { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .degree-star { color: var(--accent); text-decoration: none; margin-left: 0.15rem; font-size: 0.9em; vertical-align: super; }
+        .degree-star:hover { color: var(--accent-dk); }
 
         /* ================= Reading column ================= */
-        main { max-width: 1080px; margin: 0 auto; padding: 0 2rem 3rem; }
+        main { max-width: 1320px; margin: 0 auto; padding: 0 2rem 3rem; }
         .page-section, #contact {
-            display: grid; grid-template-columns: 240px minmax(0, 760px); gap: 3rem;
+            display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 3.5rem;
             padding: 5.5rem 0 4.5rem; border-bottom: 1px solid var(--faint);
             scroll-margin-top: var(--nav-h);
         }
@@ -220,6 +230,17 @@
             background: var(--page-color); border: 2px solid var(--accent);
         }
         .entry-meta { margin-bottom: 0.35rem; }
+        /* Research: numbered timeline */
+        #experience .section-body { counter-reset: exp 7; } /* 7 = number of projects + 1 */
+        #experience .entry { counter-increment: exp -1; padding-left: 2.6rem; }
+        #experience .entry::before {
+            content: counter(exp);
+            left: -15px; top: 0; width: 30px; height: 30px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+            color: var(--page-color); background: var(--accent); border: none;
+        }
+        .highlight-ink { color: var(--ink); font-weight: 700; }
         .entry-meta .mode { color: var(--accent); margin-left: 0.8rem; }
         .entry h3 { font-size: 1.55rem; line-height: 1.25; }
         .entry-org {
@@ -268,10 +289,10 @@
         .pub-note {
             position: relative; overflow: hidden; margin-top: 3rem;
             padding: 2.2rem 2.4rem; border-radius: 4px;
-            background: radial-gradient(ellipse at 85% 20%, var(--night2), var(--night) 70%);
-            color: var(--star);
+            background: var(--link-band); border-left: 3px solid var(--accent);
+            color: var(--accent-dk);
         }
-        .pub-note::before {
+        .pub-note::before { display: none;
             content: ''; position: absolute; inset: 0; pointer-events: none;
             background-image:
                 radial-gradient(1px 1px at 12% 30%, rgba(255,255,255,.8), transparent),
@@ -280,8 +301,8 @@
                 radial-gradient(1px 1px at 55% 85%, rgba(255,255,255,.5), transparent),
                 radial-gradient(1px 1px at 35% 12%, rgba(255,255,255,.6), transparent);
         }
-        .pub-note h3 { position: relative; font-size: 1.7rem; font-weight: 400; font-style: italic; color: var(--gold); margin-bottom: 0.6rem; }
-        .pub-note p { position: relative; font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.6; color: rgba(244, 239, 228, 0.9); }
+        .pub-note h3 { position: relative; font-size: 1.7rem; font-weight: 400; font-style: italic; color: var(--accent); margin-bottom: 0.6rem; }
+        .pub-note p { position: relative; font-family: var(--font-serif); font-size: 1.22rem; line-height: 1.6; color: var(--ink); }
 
         /* Awards */
         .award-list { list-style: none; }
@@ -300,6 +321,16 @@
         .study-list { list-style: none; }
         .study-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 0.7rem 0; border-bottom: 1px solid var(--faint); }
         .study-list .study-source { font-size: 0.9rem; color: var(--muted); text-align: right; }
+        .transcript-link {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.42rem 0.9rem; border-radius: 999px;
+            border: 1px solid rgba(24, 23, 26, 0.55); background: rgba(24, 23, 26, 0.04);
+            font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--ink); text-decoration: none;
+            transition: background .2s, color .2s;
+        }
+        .transcript-link::after { content: '↗'; font-size: 0.85rem; }
+        .transcript-link:hover { background: var(--ink); color: var(--page-color); }
 
         /* Skills */
         .skill-list { list-style: none; }
@@ -350,7 +381,7 @@
         .places img.wide { width: auto; max-width: 118px; }
         .places span { font-size: 0.72rem; line-height: 1.35; color: rgba(244, 239, 228, 0.82); }
         .places a span.country { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-top: -0.3rem; }
-        footer { max-width: 1080px; margin: 0 auto; padding: 2.5rem 2rem 7rem; border-top: 1px solid var(--faint); }
+        footer { max-width: 1320px; margin: 0 auto; padding: 2.5rem 2rem 7rem; border-top: 1px solid var(--faint); }
         footer p { font-size: 0.82rem; color: var(--muted); max-width: 700px; }
         footer .mono { display: block; margin-bottom: 0.6rem; }
 
@@ -399,27 +430,17 @@
 <header class="hero" id="top">
     <div class="hero-inner">
         <div>
-            <span class="mono kicker">Integrated M.Sc. Physics · Birla Institute of Technology, Mesra</span>
+            <span class="mono kicker">Physics · Birla Institute of Technology, Mesra</span>
             <h1>Ayush <em>Singh</em></h1>
             <p class="interests">Physics · Dark Universe · Astroparticle Physics · Computational Cosmology · Statistical Cosmology · Gravitational-Wave Astronomy</p>
-            <blockquote>I approach the Universe from three directions: <strong>astroparticle physics</strong>, asking what dark matter is and how it interacts; <strong>gravitational-wave astronomy</strong>, using merging compact objects to probe gravity and measure cosmic expansion; and <strong>cosmology</strong> as a whole, testing models of the Universe against real survey data.</blockquote>
-            <div class="hero-boxes">
-                <div class="hero-box">
-                    <span class="mono">Now</span>
-                    <span>Bachelor's thesis: testing ΛCDM and fluid dark matter with DESI data · ICE-CSIC, Spain &amp; Birla Institute of Technology, Mesra</span>
-                </div>
-                <div class="hero-box seeking">
-                    <span class="mono">Looking for</span>
-                    <span>A summer research internship in 2027 &amp; a master's programme starting in 2027</span>
-                </div>
-            </div>
+            <blockquote>My current interest lies in exploring the dark Universe. Along the way, I have had the opportunity to work across different areas of cosmology, from <strong>astroparticle physics</strong>, asking what dark matter is and how it interacts, to <strong>gravitational-wave astronomy</strong>, using merging compact objects to measure the expansion rate of the Universe, and now <strong>observational cosmology</strong>, testing models of the Universe against survey data. Each of these experiences has shaped my interests.</blockquote>
         </div>
         <div class="hero-photo">
             <img src="./ayush.jpeg" alt="Ayush Singh" onerror="this.parentElement.style.display='none'">
         </div>
-        <!-- Places I have learned from (in order) -->
-        <div class="places" aria-label="Places I have learned from">
-            <span class="mono">Places I have learned from</span>
+        <!-- Institutes I have learned from and worked at (in order) -->
+        <div class="places" aria-label="Institutes I have learned from and worked at">
+            <span class="mono">Institutes I have learned from and worked at</span>
             <ol>
                 <li><a href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer"><img src="./logos/Birla_Institute_of_Technology_Mesra.png" alt="" onerror="this.style.display='none'"><span>Birla Institute of Technology, Mesra</span><span class="country">India</span></a></li>
                 <li><a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer"><img src="./logos/iia.png" alt="" onerror="this.style.display='none'"><span>Indian Institute of Astrophysics</span><span class="country">India</span></a></li>
@@ -441,11 +462,11 @@
             <li><a class="tab" href="#about">About</a></li>
             <li><a class="tab" href="#experience">Research</a></li>
             <li><a class="tab" href="#awards">Awards</a></li>
+            <li><a class="tab" href="#extracurricular">Beyond Research</a></li>
             <li><a class="tab" href="#publications">Publications</a></li>
             <li><a class="tab" href="#workshops">Workshops</a></li>
             <li><a class="tab" href="#coursework">Coursework</a></li>
             <li><a class="tab" href="#skills">Skills</a></li>
-            <li><a class="tab" href="#extracurricular">Beyond Research</a></li>
             <li><a class="tab" href="#contact">Contact</a></li>
         </ul>
     </div>
@@ -461,6 +482,7 @@
         <div><span class="mono">Major CGPA</span><span class="val">9.30 / 10.0</span></div>
         <div><span class="mono">Overall CGPA</span><span class="val">8.95 / 10.0</span></div>
     </div>
+    <p class="degree-note" id="degree-note"><span class="star" aria-hidden="true">★</span> I am enrolled in the five-year Integrated M.Sc. Physics programme, which offers an option to exit after four years with a Bachelor's degree. I am taking this exit, so for my master's applications my degree will be a <strong>B.Sc. Physics (Honours with Research) &amp; minor in Mathematics and Computing</strong>.</p>
 </div>
 
 <main>
@@ -473,10 +495,16 @@
             </div>
             <div class="section-body">
                 <p class="about-text">
-                    I am a 4th-year student in the Integrated M.Sc. Physics programme at Birla Institute of Technology, Mesra, with a minor in Mathematics and Computing. My interests lie in <strong>astroparticle physics</strong>, <strong>gravitational-wave astronomy</strong> and <strong>cosmology</strong>. I have worked on testing ΛCDM and fluid dark matter with DESI data, dark-siren gravitational-wave cosmology, constraints on dark matter–baryon scattering from the Milky Way's circumgalactic medium, and quasi-normal modes of wormholes.
+                    I am a fourth-year student at Birla Institute of Technology, Mesra, majoring in Physics with a minor in Mathematics and Computing. My interests span cosmology in all its forms: theoretical, computational, and observational. At the moment, I am most drawn to <strong class="highlight-ink">astroparticle physics</strong>, where I hope to work across the full range from theory to observation.
                 </p>
                 <p class="about-text">
-                    I would also love to explore more theoretical directions, such as <strong>effective field theory</strong>, alternative dark-matter models like <strong>WDM</strong>, and new methods of <strong>statistical inference</strong>. If you have or know of an opportunity, please feel free to ping me.
+                    I have been fortunate to work in a few areas of astronomy and cosmology, from observation to statistical inference. My work ranges from observational analysis of the Small Magellanic Cloud to statistical inference with gravitational waves, and to theoretical and observational studies of cold dark matter models in the circumgalactic medium of the Milky Way. For my bachelor's thesis, I am currently testing ΛCDM and alternative cosmological models using DESI BAO data, and I will also be exploring a few dark matter models as part of this work.
+                </p>
+                <p class="about-text">
+                    I am now applying to master's programmes at other universities. During my master's, I would like to explore more theoretical directions that I have not yet had the chance to work on, such as effective field theory. I would also like to build on my thesis by studying dark matter models beyond cold dark matter, such as warm dark matter.
+                </p>
+                <p class="about-text">
+                    If my background and interests fit well with your group, I would be very glad to hear from you. My <a href="#contact">contact details</a> are at the bottom of this page.
                 </p>
             </div>
         </section>
@@ -643,8 +671,8 @@
             <div class="section-body">
                 <ul class="award-list">
                     <li>
-                        <div class="award-top"><h3>Summer Research Fellowship, University of Cambridge</h3><span class="mono">2026</span></div>
-                        <p>Awarded £4,500 (approximately US$6,050) in research funding for computational cosmology at the Institute of Astronomy.</p>
+                        <div class="award-top"><h3>Funded Summer Research Position, Institute of Astronomy, University of Cambridge</h3><span class="mono">2026</span></div>
+                        <p>Received £4,500 (approximately US$6,050) from Prof. Will Handley's research funds to work on computational cosmology.</p>
                     </li>
                     <li>
                         <div class="award-top"><h3>SURE Fellowship, Indian Institute of Technology Hyderabad</h3><span class="mono">2026</span></div>
@@ -670,153 +698,25 @@
             </div>
         </section>
 
-        <!-- PUBLICATIONS -->
-        <section id="publications" class="page-section">
-            <div class="section-header">
-                <span class="mono">04 · Publications</span>
-                <h2>Publications &amp; Presentations</h2>
-            </div>
-            <div class="section-body">
-                <h3 class="sub-heading">Conference Presentations</h3>
-                <div class="pub-entry">
-                    <h3>A Decade of AstroSat Observations: Science Outcomes and Future Prospects</h3>
-                    <span class="mono">30 January 2026 · U. R. Rao Satellite Centre (URSC), Bengaluru, India · Poster</span>
-                    <p>
-                        Presented a poster titled
-                        <span class="poster-title">“Exploring the Western Outskirts of the Small Magellanic Cloud: Tracing Foreground and SMC Stars with UVIT”</span>,
-                        co-authored with Sipra Hota, Prasanta Kumar Nayak, and Annapurni Subramaniam.
-                    </p>
-                    <p><a href="singh_ayush_conference.pdf" target="_blank" rel="noopener noreferrer">View Poster</a></p>
-                </div>
-                <div class="pub-note">
-                    <h3>Papers in the making</h3>
-                    <p>A few manuscripts are quietly taking shape on my desk, drafted, redrafted, and argued over with patient advisors. My hope is to see at least one of them in print before the summer of 2027. Until then, this space is keeping a seat warm for them.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- WORKSHOPS -->
-        <section id="workshops" class="page-section">
-            <div class="section-header">
-                <span class="mono">05 · Workshops</span>
-                <h2>Workshops &amp; Summer Courses</h2>
-            </div>
-            <div class="section-body">
-                <article class="entry">
-                    <div class="entry-meta"><span class="mono">June 2025 · 10 days</span><span class="mono mode">On-site</span></div>
-                    <h3>KSO Summer School</h3>
-                    <div class="entry-org">
-                        <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Astrophysics</a> · Kodaikanal, India
-                    </div>
-                    <p class="entry-summary">Hands-on astronomy sessions on data cleaning and analysis, with lectures across many branches of astronomy.</p>
-                    <details class="work-details">
-                        <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
-                        <div class="details-body">
-                            <p>Participated in hands-on sessions on astronomy, including data cleaning and basic analysis techniques.</p>
-                            <p>Attended lectures spanning multiple branches of astronomy, including general relativity, planetary science, solar studies, stellar evolution, and active galactic nuclei.</p>
-                            <p><a href="https://drive.google.com/file/d/1IoYhZNj0HCtg9U2k3RTKqS5vdyjZFNYe/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Certificate</a></p>
-                        </div>
-                    </details>
-                </article>
-            </div>
-        </section>
-
-        <!-- COURSEWORK -->
-        <section id="coursework" class="page-section">
-            <div class="section-header">
-                <span class="mono">06 · Coursework</span>
-                <h2>Coursework</h2>
-            </div>
-            <div class="section-body">
-                <h3 class="sub-heading">Currently Working Through · Self-Study</h3>
-                <ul class="study-list">
-                    <li><span class="study-name">Introduction to Cosmology</span><span class="study-source">Barbara Ryden</span></li>
-                    <li><span class="study-name">Modern Cosmology</span><span class="study-source">Scott Dodelson</span></li>
-                    <li><span class="study-name">Quantum Field Theory Lecture Notes</span><span class="study-source">David Tong · University of Cambridge</span></li>
-                    <li><span class="study-name">General Relativity (8.962)</span><span class="study-source"><a href="https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/" target="_blank" rel="noopener noreferrer">MIT OpenCourseWare</a> · Scott Hughes</span></li>
-                    <li><span class="study-name">Quantum Physics III (8.06)</span><span class="study-source"><a href="https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/" target="_blank" rel="noopener noreferrer">MIT OpenCourseWare</a> · Barton Zwiebach</span></li>
-                </ul>
-
-                <h3 class="sub-heading">Theory</h3>
-                <p class="course-institution">Integrated M.Sc. Physics · Birla Institute of Technology, Mesra</p>
-                <ul class="course-columns">
-                    <li>Mechanics</li>
-                    <li>Classical Mechanics</li>
-                    <li>Classical Dynamics</li>
-                    <li>Quantum Mechanics I</li>
-                    <li>Quantum Mechanics II</li>
-                    <li>Quantum Physics &amp; Applications</li>
-                    <li>Statistical Mechanics</li>
-                    <li>Thermal Physics</li>
-                    <li>Mathematical Physics I</li>
-                    <li>Mathematical Physics II</li>
-                    <li>Mathematical Physics III</li>
-                    <li>Mathematical Methods</li>
-                    <li>Electricity &amp; Magnetism</li>
-                    <li>Electrodynamics</li>
-                    <li>Special Relativity</li>
-                    <li>Waves &amp; Optics</li>
-                    <li>Solid State Physics</li>
-                    <li>Experimental Techniques</li>
-                    <li>Advanced Experimental Techniques</li>
-                    <li>Digital Systems &amp; Applications</li>
-                    <li>Computational Physics</li>
-                    <li>Modern Computational Techniques and Programming</li>
-                    <li>Artificial Intelligence</li>
-                    <li>Physics</li>
-                </ul>
-
-                <h3 class="sub-heading">Laboratories</h3>
-                <p class="course-institution">Integrated M.Sc. Physics · Birla Institute of Technology, Mesra</p>
-                <ul class="course-columns">
-                    <li>Mechanics Lab</li>
-                    <li>Classical Dynamics Lab</li>
-                    <li>Thermal Physics Lab</li>
-                    <li>Statistical Mechanics Lab</li>
-                    <li>Mathematical Physics Lab</li>
-                    <li>Electricity &amp; Magnetism Lab</li>
-                    <li>Waves &amp; Optics Lab</li>
-                    <li>Solid State Physics Lab</li>
-                    <li>Experimental Techniques Lab</li>
-                    <li>Advanced Experimental Techniques Lab</li>
-                    <li>Digital Systems &amp; Applications Lab</li>
-                    <li>Modern Computational Techniques and Programming Lab</li>
-                    <li>Physics Lab</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- SKILLS -->
-        <section id="skills" class="page-section">
-            <div class="section-header">
-                <span class="mono">07 · Skills</span>
-                <h2>Skills &amp; Tools</h2>
-            </div>
-            <div class="section-body">
-                <ul class="skill-list">
-                    <li><h3>Programming Languages &amp; Tools</h3><p>Python · C · C++ · MATLAB · Linux Shell Scripting · LaTeX · Git/GitHub</p></li>
-                    <li><h3>Scientific &amp; Numerical Computing</h3><p>NumPy · SciPy · Pandas · Matplotlib · SymPy · AstroPy · Astroquery · Numerical Integration · Differential Equations · Root Finding Techniques</p></li>
-                    <li><h3>High-Performance Computing</h3><p>JAX · GPU-Accelerated Computing (CUDA) · DIRAC HPC Cluster Execution · Parallel Workflows</p></li>
-                    <li><h3>Bayesian Inference &amp; Statistics</h3><p>Hierarchical Bayesian Modeling · Differentiable Probabilistic Inference · BlackJAX · MCMC · Nested Sampling · Likelihood Formulation · Gaussian Mixture Models · Kernel Density Estimation</p></li>
-                    <li><h3>Cosmology &amp; Gravitation Methods</h3><p>BAO Cosmological Constraints · Dynamical Dark Energy (w₀, wₐ) · Dark-Siren H₀ Inference (CHIMERA) · Dark Matter–Baryon Scattering Constraints</p></li>
-                    <li><h3>Astronomical Data Analysis</h3><p>SAO DS9 · Aladin Sky Atlas · TOPCAT · IRAF (photometry) · DAOPHOT (PSF fitting) · CCDLAB (FITS reduction) · GLUE · Catalog Cross-Matching · Isochrone Fitting</p></li>
-                    <li><h3>Catalogs &amp; Survey Data</h3><p>Gaia DR3 · AstroSat/UVIT · GLADE+ · DESI DR2 BAO · LIGO/Virgo Strain Data</p></li>
-                    <li><h3>Modeling &amp; Simulations</h3><p>Stellar Evolution (PARSEC) · CLOUDY (Photoionization &amp; Gas Luminosity)</p></li>
-                    <li><h3>Languages</h3><p>Hindi (Native) · Maithili (Native) · English (C1) · German (Beginner)</p></li>
-                </ul>
-            </div>
-        </section>
-
         <!-- EXTRACURRICULAR -->
         <section id="extracurricular" class="page-section">
             <div class="section-header">
-                <span class="mono">08 · Beyond Research</span>
-                <h2>Leadership, Service &amp; Outreach</h2>
+                <span class="mono">04 · Beyond Research</span>
+                <h2>Teaching, Leadership &amp; Outreach</h2>
             </div>
             <div class="section-body">
 
                 <article class="entry">
-                    <div class="entry-meta"><span class="mono">Aug 2024 — Present</span></div>
+                    <div class="entry-meta"><span class="mono">Spring 2027</span><span class="mono mode">Teaching</span></div>
+                    <h3>Teaching Assistant — Physics</h3>
+                    <div class="entry-org">
+                        Department of Physics · Birla Institute of Technology, Mesra
+                    </div>
+                    <p class="entry-summary">Teaching assistant for the institute's first-year Physics course, taken by first-year students of the 2026 batch.</p>
+                </article>
+
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">Aug 2024 — Dec 2026</span></div>
                     <h3>Head Student Coordinator — Departmental Events</h3>
                     <div class="entry-org">
                         Department of Physics · Birla Institute of Technology, Mesra
@@ -866,11 +766,103 @@
                                 <li>Spearheaded grassroots community outreach in adopted rural villages, educating local farmers and residents on consumption-scale biogas plant operation, organic waste management, and modern agro-technologies.</li>
                                 <li>Conducted interactive field demonstrations to promote sustainable rural energy solutions, sanitation improvements, and agricultural resource optimization.</li>
                             </ul>
-                            <p><span class="meta-pill">Coordinator:</span> <a href="https://bitmesra.ac.in/Show_profile/474455354E427932535479684B6D654F4D2F42506C513D3D" target="_blank" rel="noopener noreferrer">Rajeev Kumar</a></p>
                         </div>
                     </details>
                 </article>
 
+            </div>
+        </section>
+
+        <!-- PUBLICATIONS -->
+        <section id="publications" class="page-section">
+            <div class="section-header">
+                <span class="mono">05 · Publications</span>
+                <h2>Publications &amp; Presentations</h2>
+            </div>
+            <div class="section-body">
+                <h3 class="sub-heading">Conference Presentations</h3>
+                <div class="pub-entry">
+                    <h3>A Decade of AstroSat Observations: Science Outcomes and Future Prospects</h3>
+                    <span class="mono">30 January 2026 · U. R. Rao Satellite Centre (URSC), Bengaluru, India · Poster</span>
+                    <p>
+                        Presented a poster titled
+                        <span class="poster-title">“Exploring the Western Outskirts of the Small Magellanic Cloud: Tracing Foreground and SMC Stars with UVIT”</span>,
+                        co-authored with Sipra Hota, Prasanta Kumar Nayak, and Annapurni Subramaniam.
+                    </p>
+                    <p><a href="singh_ayush_conference.pdf" target="_blank" rel="noopener noreferrer">View Poster</a></p>
+                </div>
+                <div class="pub-note">
+                    <h3>Papers in the making</h3>
+                    <p>A few manuscripts are quietly taking shape on my desk, drafted, redrafted, and argued over with patient advisors. My hope is to see at least one of them in print before the summer of 2027. Until then, this space is keeping a seat warm for them.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKSHOPS -->
+        <section id="workshops" class="page-section">
+            <div class="section-header">
+                <span class="mono">06 · Workshops</span>
+                <h2>Workshops &amp; Summer Courses</h2>
+            </div>
+            <div class="section-body">
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">June 2025 · 10 days</span><span class="mono mode">On-site</span></div>
+                    <h3>KSO Summer School</h3>
+                    <div class="entry-org">
+                        <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Astrophysics</a> · Kodaikanal, India
+                    </div>
+                    <p class="entry-summary">Hands-on astronomy sessions on data cleaning and analysis, with lectures across many branches of astronomy.</p>
+                    <details class="work-details">
+                        <summary><span class="more">Read more</span><span class="less">Show less</span></summary>
+                        <div class="details-body">
+                            <p>Participated in hands-on sessions on astronomy, including data cleaning and basic analysis techniques.</p>
+                            <p>Attended lectures spanning multiple branches of astronomy, including general relativity, planetary science, solar studies, stellar evolution, and active galactic nuclei.</p>
+                            <p><a href="https://drive.google.com/file/d/1IoYhZNj0HCtg9U2k3RTKqS5vdyjZFNYe/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Certificate</a></p>
+                        </div>
+                    </details>
+                </article>
+            </div>
+        </section>
+
+        <!-- COURSEWORK -->
+        <section id="coursework" class="page-section">
+            <div class="section-header">
+                <span class="mono">07 · Coursework</span>
+                <h2>Coursework</h2>
+            </div>
+            <div class="section-body">
+                <h3 class="sub-heading">Currently Working Through · Self-Study</h3>
+                <ul class="study-list">
+                    <li><span class="study-name">Introduction to Cosmology</span><span class="study-source">Barbara Ryden</span></li>
+                    <li><span class="study-name">Modern Cosmology</span><span class="study-source">Scott Dodelson</span></li>
+                    <li><span class="study-name">Quantum Field Theory Lecture Notes</span><span class="study-source">David Tong · University of Cambridge</span></li>
+                    <li><span class="study-name">General Relativity (8.962)</span><span class="study-source"><a href="https://ocw.mit.edu/courses/8-962-general-relativity-spring-2020/" target="_blank" rel="noopener noreferrer">MIT OpenCourseWare</a> · Scott Hughes</span></li>
+                </ul>
+
+                <h3 class="sub-heading">Academic Transcript</h3>
+                <p class="course-institution">Integrated M.Sc. Physics<a class="degree-star" href="#degree-note" title="About my degree: exit after four years with a Bachelor's" aria-label="About my degree">★</a> · Birla Institute of Technology, Mesra · Semesters I–VII</p>
+                <a class="transcript-link" href="./transcript.pdf" target="_blank" rel="noopener noreferrer">View transcript (PDF)</a>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="page-section">
+            <div class="section-header">
+                <span class="mono">08 · Skills</span>
+                <h2>Skills &amp; Tools</h2>
+            </div>
+            <div class="section-body">
+                <ul class="skill-list">
+                    <li><h3>Programming Languages &amp; Tools</h3><p>Python · C · C++ · MATLAB · Linux Shell Scripting · LaTeX · Git/GitHub</p></li>
+                    <li><h3>Scientific &amp; Numerical Computing</h3><p>NumPy · SciPy · Pandas · Matplotlib · SymPy · AstroPy · Astroquery · Numerical Integration · Differential Equations · Root Finding Techniques</p></li>
+                    <li><h3>High-Performance Computing</h3><p>JAX · GPU-Accelerated Computing (CUDA) · DIRAC HPC Cluster Execution · Parallel Workflows</p></li>
+                    <li><h3>Bayesian Inference &amp; Statistics</h3><p>Hierarchical Bayesian Modeling · Differentiable Probabilistic Inference · BlackJAX · MCMC · Nested Sampling · Likelihood Formulation · Gaussian Mixture Models · Kernel Density Estimation</p></li>
+                    <li><h3>Cosmology &amp; Gravitation Methods</h3><p>BAO Cosmological Constraints · Dynamical Dark Energy (w₀, wₐ) · Dark-Siren H₀ Inference (CHIMERA) · Dark Matter–Baryon Scattering Constraints</p></li>
+                    <li><h3>Astronomical Data Analysis</h3><p>SAO DS9 · Aladin Sky Atlas · TOPCAT · IRAF (photometry) · DAOPHOT (PSF fitting) · CCDLAB (FITS reduction) · GLUE · Catalog Cross-Matching · Isochrone Fitting</p></li>
+                    <li><h3>Catalogs &amp; Survey Data</h3><p>Gaia DR3 · AstroSat/UVIT · GLADE+ · DESI DR2 BAO · LIGO/Virgo Strain Data</p></li>
+                    <li><h3>Modeling &amp; Simulations</h3><p>Stellar Evolution (PARSEC) · CLOUDY (Photoionization &amp; Gas Luminosity)</p></li>
+                    <li><h3>Languages</h3><p>Hindi (Native) · Maithili (Native) · English (C1) · German (Beginner)</p></li>
+                </ul>
             </div>
         </section>
 
@@ -882,20 +874,6 @@
 
             <ul class="contact-list">
 
-                <li>
-                    <div class="contact-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-                        </svg>
-                    </div>
-
-                    <div class="contact-info">
-                        <span class="mono">Phone</span>
-                        <a href="tel:+919102499887">+91 91024 99887</a>
-                    </div>
-                </li>
 
                 <li>
                     <div class="contact-icon">
