@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ayush Singh | Cosmologist</title>
+    <title>Ayush Singh | Physics Student, Cosmology</title>
     <link rel="icon" type="image/svg+xml" href="./images/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -255,7 +255,7 @@
         .entry li { font-weight: 300; margin-bottom: 0.45rem; }
         .entry li::marker { color: var(--accent); }
         .meta-pill { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-right: 0.3rem; }
-        .advisors { font-size: 0.92rem; margin-top: 0.9rem; }
+        .advisors { font-size: 1rem; margin: 0 0 1.5rem; }
 
         /* "Read more": clearly a button */
         .work-details { margin: 0; }
@@ -281,6 +281,16 @@
             background: rgba(255, 255, 255, 0.55); border-left: 2px solid var(--accent); border-radius: 0 3px 3px 0;
         }
         .details-body ul { margin-bottom: 0; }
+
+        /* Project figures, key results and links */
+        .work-figure { margin: 0 0 1.2rem; max-width: 640px; }
+        .work-figure a { display: block; margin: 0; padding: 0; }
+        .work-figure a:hover { background: none; }
+        .work-figure img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--faint); border-radius: 3px; }
+        .work-figure figcaption { margin-top: 0.5rem; font-size: 0.88rem; line-height: 1.55; color: var(--muted); }
+        .key-result { margin-bottom: 1.2rem; }
+        .work-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1rem; }
+        .work-links .transcript-link { margin: 0; }
 
         /* Publications */
         .pub-entry h3 { font-size: 1.5rem; margin-bottom: 0.3rem; }
@@ -442,11 +452,11 @@
         <div class="places" aria-label="Institutes I have learned from and worked at">
             <span class="mono">Institutes I have learned from and worked at</span>
             <ol>
-                <li><a href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer"><img src="./images/Birla_Institute_of_Technology_Mesra.png" alt="" onerror="this.style.display='none'"><span>Birla Institute of Technology, Mesra</span><span class="country">India</span></a></li>
-                <li><a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer"><img src="./images/iia.png" alt="" onerror="this.style.display='none'"><span>Indian Institute of Astrophysics</span><span class="country">India</span></a></li>
-                <li><a href="https://iith.ac.in/" target="_blank" rel="noopener noreferrer"><img src="./images/iith.png" alt="" onerror="this.style.display='none'"><span>Indian Institute of Technology Hyderabad</span><span class="country">India</span></a></li>
-                <li><a href="https://www.ast.cam.ac.uk/" target="_blank" rel="noopener noreferrer"><img src="./images/University_of_Cambridge-Logo.wine.svg" alt="" onerror="this.style.display='none'"><span>University of Cambridge</span><span class="country">United Kingdom</span></a></li>
-                <li><a href="https://www.ice.csic.es/" target="_blank" rel="noopener noreferrer"><img class="wide" src="./images/ice-csic-logo-tight.png" alt="" onerror="this.style.display='none'"><span>Institute of Space Sciences (ICE-CSIC)</span><span class="country">Spain</span></a></li>
+                <li><a href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer"><img src="./images/Birla_Institute_of_Technology_Mesra.png" alt="Birla Institute of Technology, Mesra logo" onerror="this.style.display='none'"><span>Birla Institute of Technology, Mesra</span><span class="country">India</span></a></li>
+                <li><a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer"><img src="./images/iia.png" alt="Indian Institute of Astrophysics logo" onerror="this.style.display='none'"><span>Indian Institute of Astrophysics</span><span class="country">India</span></a></li>
+                <li><a href="https://iith.ac.in/" target="_blank" rel="noopener noreferrer"><img src="./images/iith.png" alt="Indian Institute of Technology Hyderabad logo" onerror="this.style.display='none'"><span>Indian Institute of Technology Hyderabad</span><span class="country">India</span></a></li>
+                <li><a href="https://www.ast.cam.ac.uk/" target="_blank" rel="noopener noreferrer"><img src="./images/University_of_Cambridge-Logo.wine.svg" alt="University of Cambridge logo" onerror="this.style.display='none'"><span>University of Cambridge</span><span class="country">United Kingdom</span></a></li>
+                <li><a href="https://www.ice.csic.es/" target="_blank" rel="noopener noreferrer"><img class="wide" src="./images/ice-csic-logo-tight.png" alt="Institute of Space Sciences (ICE-CSIC) logo" onerror="this.style.display='none'"><span>Institute of Space Sciences (ICE-CSIC)</span><span class="country">Spain</span></a></li>
             </ol>
         </div>
     </div>
@@ -467,6 +477,9 @@
             <li><a class="tab" href="#workshops">Workshops</a></li>
             <li><a class="tab" href="#coursework">Coursework</a></li>
             <li><a class="tab" href="#skills">Skills</a></li>
+            <!-- NOTES TAB: delete this line and the closing marker line when you switch on the Notes section.
+            <li><a class="tab" href="#notes">Notes</a></li>
+            -->
             <li><a class="tab" href="#contact">Contact</a></li>
         </ul>
     </div>
@@ -495,7 +508,7 @@
             </div>
             <div class="section-body">
                 <p class="about-text">
-                    I am a fourth-year student at Birla Institute of Technology, Mesra, majoring in Physics with a minor in Mathematics and Computing. My interests span cosmology in all its forms: theoretical, computational, and observational. At the moment, I am most drawn to <strong class="highlight-ink">astroparticle physics</strong>, where I hope to work across the full range from theory to observation.
+                    I am a fourth-year student at Birla Institute of Technology, Mesra, majoring in Physics with a minor in Mathematics and Computing. My interests span cosmology in all its forms: theoretical, computational, and observational. My main focus is <strong class="highlight-ink">testing dark matter models with cosmological data using Bayesian statistics</strong>, and effective field theory is a further interest.
                 </p>
                 <p class="about-text">
                     I have been fortunate to work in a few areas of astronomy and cosmology, from observation to statistical inference. My work ranges from observational analysis of the Small Magellanic Cloud to statistical inference with gravitational waves, and to theoretical and observational studies of cold dark matter models in the circumgalactic medium of the Milky Way. For my bachelor's thesis, I am currently testing ΛCDM and alternative cosmological models using DESI BAO data, and I will also be exploring a few dark matter models as part of this work.
@@ -521,12 +534,15 @@
                     <div class="entry-meta"><span class="mono">Dec 2026 — May 2027</span><span class="mono mode">Ongoing</span></div>
                     <h3>Testing ΛCDM and Fluid Dark Matter with DESI Data</h3>
                     <div class="entry-org">
-                        <img class="org-logo wide" src="./images/ice-csic-logo-tight.png" alt="" onerror="this.style.display='none'">
-                        <img class="org-logo" src="./images/Birla_Institute_of_Technology_Mesra.png" alt="" onerror="this.style.display='none'">
+                        <img class="org-logo wide" src="./images/ice-csic-logo-tight.png" alt="Institute of Space Sciences (ICE-CSIC) logo" onerror="this.style.display='none'">
+                        <img class="org-logo" src="./images/Birla_Institute_of_Technology_Mesra.png" alt="Birla Institute of Technology, Mesra logo" onerror="this.style.display='none'">
                         <span class="role">Bachelor's Thesis</span> ·
                         <a href="https://www.ice.csic.es/" target="_blank" rel="noopener noreferrer">Institute of Space Sciences (ICE-CSIC), Spain</a> &amp;
                         <a href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer">Birla Institute of Technology, Mesra, India</a>
                     </div>
+                    <p class="advisors"><span class="meta-pill">Advisors:</span>
+                        <a href="https://www.ice.csic.es/about-us/personnel" target="_blank" rel="noopener noreferrer">Isaac Tutusaus</a> &amp;
+                        <a href="https://bitmesra.ac.in/Show_profile/6C495252676C6647516A44364E33447935546C5066513D3D" target="_blank" rel="noopener noreferrer">Suman Ghosh</a></p>
                     <p class="entry-summary">Reproducing DESI BAO constraints on ΛCDM and dynamical dark energy, and testing a fluid dark matter model against the data.</p>
                     <details class="work-details">
                         <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
@@ -537,20 +553,26 @@
                             </ul>
                         </div>
                     </details>
-                    <p class="advisors"><span class="meta-pill">Advisors:</span>
-                        <a href="https://www.ice.csic.es/about-us/personnel" target="_blank" rel="noopener noreferrer">Isaac Tutusaus</a> &amp;
-                        <a href="https://bitmesra.ac.in/Show_profile/6C495252676C6647516A44364E33447935546C5066513D3D" target="_blank" rel="noopener noreferrer">Suman Ghosh</a></p>
                 </article>
 
                 <article class="entry">
                     <div class="entry-meta"><span class="mono">Jul 2026 — Aug 2026</span><span class="mono mode">On-site</span></div>
                     <h3>Joint Bayesian Inference for Dark-Siren Gravitational-Wave Cosmology</h3>
                     <div class="entry-org">
-                        <img class="org-logo" src="./images/University_of_Cambridge-Logo.wine.svg" alt="" onerror="this.style.display='none'">
+                        <img class="org-logo" src="./images/University_of_Cambridge-Logo.wine.svg" alt="University of Cambridge logo" onerror="this.style.display='none'">
                         <span class="role">Research Intern</span> ·
                         <a href="https://www.ast.cam.ac.uk/" target="_blank" rel="noopener noreferrer">Institute of Astronomy, University of Cambridge</a>
                     </div>
+                    <p class="advisors"><span class="meta-pill">Advisors:</span>
+                        <a href="https://www.kicc.cam.ac.uk/directory/wh260" target="_blank" rel="noopener noreferrer">Will Handley</a> &amp;
+                        <a href="https://yallup.github.io/" target="_blank" rel="noopener noreferrer">David Yallup</a></p>
                     <p class="entry-summary">Built a Bayesian inference pipeline to measure the Hubble constant, H₀, from gravitational-wave events without identified host galaxies.</p>
+                    <figure class="work-figure">
+                        <a href="./work_images/combined_hubble.png" target="_blank" rel="noopener noreferrer"><img src="./work_images/combined_hubble.png" width="1200" height="825" loading="lazy" alt="Plot of H₀ posterior density from 20 to 140 km/s/Mpc: seven coloured curves for individual gravitational-wave events and a thicker black curve for all seven combined."></a>
+                        <figcaption>H₀ posteriors from seven gravitational-wave events (coloured) and their combination (black).</figcaption>
+                    </figure>
+                    <p class="key-result"><span class="meta-pill">Key result:</span> The combined posterior shows that the pipeline works. I did not have time to check the validity of the result, so it should not be read as a measurement of H₀.</p>
+                    <p class="work-links"><a class="transcript-link" href="https://github.com/AyushSinghAca/darksiren-joint-hubble-pipeline" target="_blank" rel="noopener noreferrer">View code</a></p>
                     <details class="work-details">
                         <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
                         <div class="details-body">
@@ -568,20 +590,24 @@
                             The project therefore evolved from building a scalable inference pipeline into investigating a more fundamental question: how does the finite depth of real galaxy catalogs limit dark-siren cosmology?</p>
                         </div>
                     </details>
-                    <p class="advisors"><span class="meta-pill">Advisors:</span>
-                        <a href="https://www.kicc.cam.ac.uk/directory/wh260" target="_blank" rel="noopener noreferrer">Will Handley</a> &amp;
-                        <a href="https://www.kicc.cam.ac.uk/staff/david-yallup" target="_blank" rel="noopener noreferrer">David Yallup</a></p>
                 </article>
 
                 <article class="entry">
                     <div class="entry-meta"><span class="mono">May 2026 — Jul 2026</span><span class="mono mode">On-site</span></div>
                     <h3>Dark Matter–Baryon Scattering Constraints from the Milky Way Circumgalactic Medium</h3>
                     <div class="entry-org">
-                        <img class="org-logo" src="./images/iith.png" alt="" onerror="this.style.display='none'">
+                        <img class="org-logo" src="./images/iith.png" alt="Indian Institute of Technology Hyderabad logo" onerror="this.style.display='none'">
                         <span class="role">Research Intern</span> ·
                         <a href="https://iith.ac.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Technology Hyderabad</a>
                     </div>
+                    <p class="advisors"><span class="meta-pill">Advisor:</span>
+                        <a href="https://iith.ac.in/phy/divyasachdeva/" target="_blank" rel="noopener noreferrer">Divya Sachdeva</a></p>
                     <p class="entry-summary">Used the thermal properties of the Milky Way's hot circumgalactic medium (CGM) as an independent probe of dark matter–baryon interactions.</p>
+                    <figure class="work-figure">
+                        <a href="./work_images/cgm_vs_cmb_limits.png" target="_blank" rel="noopener noreferrer"><img src="./work_images/cgm_vs_cmb_limits.png" width="3255" height="2497" loading="lazy" alt="Four log-scale panels, for n = −4, −2, 0 and 2, showing upper limits on the scattering cross section against dark matter mass from 0.01 to 10 GeV. The coloured CGM curves lie above the black dashed CMB limits in every panel."></a>
+                        <figcaption>Upper limits on the scattering cross section σ₀ against dark matter mass: my CGM limits compared with CMB limits.</figcaption>
+                    </figure>
+                    <p class="key-result"><span class="meta-pill">Key result:</span> Limits on dark matter–baryon scattering from the Milky Way's hot gas (CGM, coloured) compared with the CMB (black dashed), for four velocity dependences. The CGM limits come closest to the CMB for <em>n = 0</em> and <em>n = 2</em>, within about one to two orders of magnitude, and provide an independent, late-time probe.</p>
                     <details class="work-details">
                         <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
                         <div class="details-body">
@@ -591,19 +617,25 @@
                             <p><span class="meta-pill">Methods:</span> Dark matter phenomenology · CGM heating · Scattering constraints · Velocity-dependent interactions · CMB comparison</p>
                         </div>
                     </details>
-                    <p class="advisors"><span class="meta-pill">Advisor:</span>
-                        <a href="https://iith.ac.in/phy/divyasachdeva/" target="_blank" rel="noopener noreferrer">Divya Sachdeva</a></p>
                 </article>
 
                 <article class="entry">
                     <div class="entry-meta"><span class="mono">May 2025 — Mar 2026</span><span class="mono mode">Hybrid</span></div>
                     <h3>Disentangling Stellar Populations in the Western Halo of the SMC Using UVIT and Gaia DR3</h3>
                     <div class="entry-org">
-                        <img class="org-logo" src="./images/iia.png" alt="" onerror="this.style.display='none'">
+                        <img class="org-logo" src="./images/iia.png" alt="Indian Institute of Astrophysics logo" onerror="this.style.display='none'">
                         <span class="role">Research Intern</span> ·
                         <a href="https://www.iiap.res.in/" target="_blank" rel="noopener noreferrer">Indian Institute of Astrophysics</a>
                     </div>
-                    <p class="entry-summary">Led, as first author, a multiwavelength study of the stellar populations in the western outskirts of the Small Magellanic Cloud.</p>
+                    <p class="advisors"><span class="meta-pill">Advisors:</span>
+                        <a href="https://www.iiap.res.in/people/director/" target="_blank" rel="noopener noreferrer">Annapurni Subramaniam</a> &amp;
+                        <a href="https://www.iiap.res.in/people/profile/student/sipra-hota/" target="_blank" rel="noopener noreferrer">Sipra Hota</a></p>
+                    <p class="entry-summary">A multiwavelength study of the stellar populations in the western outskirts of the Small Magellanic Cloud.</p>
+                    <figure class="work-figure">
+                        <a href="./work_images/smc_view_in_gaia_data_web.jpg" target="_blank" rel="noopener noreferrer"><img src="./work_images/smc_view_in_gaia_data_web.jpg" width="1600" height="1440" loading="lazy" alt="Gaia star map of the Small Magellanic Cloud with the shell, wing, main body and 47 Tucanae labelled. A black circle west of the main body, just south of 47 Tucanae, marks the studied region."></a>
+                        <figcaption>The region I studied with UVIT (black circle), shown on the Gaia view of the Small Magellanic Cloud.</figcaption>
+                    </figure>
+                    <p class="work-links"><a class="transcript-link" href="./singh_ayush_conference.pdf" target="_blank" rel="noopener noreferrer">View poster</a></p>
                     <details class="work-details">
                         <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
                         <div class="details-body">
@@ -612,20 +644,19 @@
                             <p>The analysis focused on identifying multiple stellar populations in this relatively underexplored outer region of the Small Magellanic Cloud and investigating possible tidal interactions. The results suggest population gradients and dynamical influence in the western outskirts, contributing to the understanding of the galaxy’s outer structure and evolutionary history.</p>
                         </div>
                     </details>
-                    <p class="advisors"><span class="meta-pill">Advisors:</span>
-                        <a href="https://www.iiap.res.in/people/director/" target="_blank" rel="noopener noreferrer">Annapurni Subramaniam</a> &amp;
-                        <a href="https://www.iiap.res.in/people/profile/student/sipra-hota/" target="_blank" rel="noopener noreferrer">Sipra Hota</a></p>
                 </article>
 
                 <article class="entry">
                     <div class="entry-meta"><span class="mono">Apr 2025 — Jun 2025</span><span class="mono mode">On-site</span></div>
                     <h3>Quasi-Normal Modes of Ellis–Bronnikov Wormholes</h3>
                     <div class="entry-org">
-                        <img class="org-logo" src="./images/Birla_Institute_of_Technology_Mesra.png" alt="" onerror="this.style.display='none'">
+                        <img class="org-logo" src="./images/Birla_Institute_of_Technology_Mesra.png" alt="Birla Institute of Technology, Mesra logo" onerror="this.style.display='none'">
                         <span class="role">Research Project</span> ·
                         <a href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer">Birla Institute of Technology, Mesra</a>
                     </div>
-                    <p class="entry-summary">Numerically reproduced the quasi-normal mode analysis of Ellis–Bronnikov wormholes, learning perturbation methods in curved spacetime.</p>
+                    <p class="advisors"><span class="meta-pill">Advisor:</span>
+                        <a href="https://bitmesra.ac.in/Show_profile/6C495252676C6647516A44364E33447935546C5066513D3D" target="_blank" rel="noopener noreferrer">Suman Ghosh</a></p>
+                    <p class="entry-summary">Numerically reproduced the quasi-normal mode analysis of Ellis–Bronnikov wormholes, learning perturbation methods in curved spacetime. This was a learning project that replicated work already published by one of my seniors. It produced no new results or data; the aim was to learn the basics of numerical methods, quasi-normal modes and gravitational waves in these systems.</p>
                     <details class="work-details">
                         <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
                         <div class="details-body">
@@ -634,18 +665,18 @@
                             <p>Through this work, I gained foundational exposure to gravitational wave physics, wormhole spacetimes, and numerical techniques used in general relativity, forming an early research base for further work in theoretical and computational astrophysics.</p>
                         </div>
                     </details>
-                    <p class="advisors"><span class="meta-pill">Advisor:</span>
-                        <a href="https://bitmesra.ac.in/Show_profile/6C495252676C6647516A44364E33447935546C5066513D3D" target="_blank" rel="noopener noreferrer">Suman Ghosh</a></p>
                 </article>
 
                 <article class="entry">
                     <div class="entry-meta"><span class="mono">May 2024 — Apr 2025</span><span class="mono mode">On-site</span></div>
                     <h3>Performance Analysis and Optimization of a Consumption-Scale Biogas Plant</h3>
                     <div class="entry-org">
-                        <img class="org-logo" src="./images/Birla_Institute_of_Technology_Mesra.png" alt="" onerror="this.style.display='none'">
+                        <img class="org-logo" src="./images/Birla_Institute_of_Technology_Mesra.png" alt="Birla Institute of Technology, Mesra logo" onerror="this.style.display='none'">
                         <span class="role">Research Intern</span> ·
                         <a href="https://www.bitmesra.ac.in/" target="_blank" rel="noopener noreferrer">Birla Institute of Technology, Mesra</a>
                     </div>
+                    <p class="advisors"><span class="meta-pill">Supervisor:</span>
+                        <a href="https://bitmesra.ac.in/Show_profile/474455354E427932535479684B6D654F4D2F42506C513D3D" target="_blank" rel="noopener noreferrer">Rajeev Kumar</a>, Mechanical Engineering</p>
                     <p class="entry-summary">Helped set up and optimize a newly commissioned 150-kg capacity biogas plant through performance monitoring and data analysis.</p>
                     <details class="work-details">
                         <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
@@ -655,8 +686,6 @@
                             <p>In addition to research responsibilities, provided technical assistance to Bachelor’s, Master’s, and Ph.D. students in data interpretation and thesis-related analytical work. The project went on to win an INR 10,000 award at the BIT NISHAN Business Competition.</p>
                         </div>
                     </details>
-                    <p class="advisors"><span class="meta-pill">Supervisor:</span>
-                        <a href="https://bitmesra.ac.in/Show_profile/474455354E427932535479684B6D654F4D2F42506C513D3D" target="_blank" rel="noopener noreferrer">Rajeev Kumar</a>, Mechanical Engineering</p>
                 </article>
 
             </div>
@@ -705,6 +734,16 @@
                 <h2>Teaching, Leadership &amp; Outreach</h2>
             </div>
             <div class="section-body">
+
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">From Spring 2027</span></div>
+                    <h3>Chalk &amp; Chai</h3>
+                    <div class="entry-org">
+                        <span class="role">Founder</span>
+                    </div>
+                    <p class="entry-summary">A student-run research talk series.</p>
+                    <p class="work-links"><a class="transcript-link" href="https://ayushsinghaca.github.io/Chalk_and_Chai/" target="_blank" rel="noopener noreferrer">Visit website</a></p>
+                </article>
 
                 <article class="entry">
                     <div class="entry-meta"><span class="mono">Spring 2027</span><span class="mono mode">Teaching</span></div>
@@ -866,6 +905,23 @@
             </div>
         </section>
 
+        <!-- NOTES (switched off until you have notes to link). To switch it on:
+             1. Put the PDF in this folder, and fill in the file name and title below. Copy the <li> line for each extra note.
+             2. Delete this comment's opening lines and its closing marker line. Do the same for the NOTES TAB near the top.
+             3. In the styles, change '09 · Contact' to '10 · Contact'.
+        <section id="notes" class="page-section">
+            <div class="section-header">
+                <span class="mono">09 · Notes</span>
+                <h2>Notes</h2>
+            </div>
+            <div class="section-body">
+                <ul class="study-list">
+                    <li><span class="study-name"><a href="./FILE_NAME.pdf" target="_blank" rel="noopener noreferrer">NOTE TITLE</a></span></li>
+                </ul>
+            </div>
+        </section>
+        -->
+
         <!-- CONTACT (original markup; only a note added after the BIT e-mail) -->
         <section id="contact" class="tab-pane">
             <div class="section-header">
@@ -919,7 +975,7 @@
                             display: block;
                             margin-top: 0.2rem;
                         ">
-                            Hostel-10 · Birla Institute of Technology, Mesra<br>
+                            Birla Institute of Technology, Mesra<br>
                             Ranchi, Jharkhand · India — 835215
                         </span>
                     </div>
