@@ -443,7 +443,7 @@
             <span class="mono kicker">Physics · Birla Institute of Technology, Mesra</span>
             <h1>Ayush <em>Singh</em></h1>
             <p class="interests">Physics · Dark Universe · Astroparticle Physics · Computational Cosmology · Statistical Cosmology · Gravitational-Wave Astronomy</p>
-            <blockquote>My current interest lies in exploring the dark Universe. Along the way, I have had the opportunity to work across different areas of cosmology, from <strong>astroparticle physics</strong>, asking what dark matter is and how it interacts, to <strong>gravitational-wave astronomy</strong>, using merging compact objects to measure the expansion rate of the Universe, and now <strong>observational cosmology</strong>, testing models of the Universe against survey data. Each of these experiences has shaped my interests.</blockquote>
+            <blockquote>What is dark matter, and how can we test it? I explore this question by combining theory, cosmological data and Bayesian statistics. I have studied how dark matter interacts with the hot gas around the Milky Way, and built a pipeline to measure the expansion rate of the Universe with gravitational waves. For my bachelor's thesis, I am now testing dark matter and dark energy models against DESI data.</blockquote>
         </div>
         <div class="hero-photo">
             <img src="./images/ayush.jpeg" alt="Ayush Singh" onerror="this.parentElement.style.display='none'">
@@ -508,7 +508,7 @@
             </div>
             <div class="section-body">
                 <p class="about-text">
-                    I am a fourth-year student at Birla Institute of Technology, Mesra, majoring in Physics with a minor in Mathematics and Computing. My interests span cosmology in all its forms: theoretical, computational, and observational. My main focus is <strong class="highlight-ink">testing dark matter models with cosmological data using Bayesian statistics</strong>, and effective field theory is a further interest.
+                    I am a fourth-year student at Birla Institute of Technology, Mesra, majoring in Physics with a minor in Mathematics and Computing. My interests span cosmology in all its forms: theoretical, computational, and observational. My main focus is <strong class="highlight-ink">testing dark matter models with cosmological data using Bayesian statistics</strong>.
                 </p>
                 <p class="about-text">
                     I have been fortunate to work in a few areas of astronomy and cosmology, from observation to statistical inference. My work ranges from observational analysis of the Small Magellanic Cloud to statistical inference with gravitational waves, and to theoretical and observational studies of cold dark matter models in the circumgalactic medium of the Milky Way. For my bachelor's thesis, I am currently testing ΛCDM and alternative cosmological models using DESI BAO data, and I will also be exploring a few dark matter models as part of this work.
@@ -571,7 +571,7 @@
                         <a href="./work_images/combined_hubble.png" target="_blank" rel="noopener noreferrer"><img src="./work_images/combined_hubble.png" width="1200" height="825" loading="lazy" alt="Plot of H₀ posterior density from 20 to 140 km/s/Mpc: seven coloured curves for individual gravitational-wave events and a thicker black curve for all seven combined."></a>
                         <figcaption>H₀ posteriors from seven gravitational-wave events (coloured) and their combination (black).</figcaption>
                     </figure>
-                    <p class="key-result"><span class="meta-pill">Key result:</span> The combined posterior shows that the pipeline works. I did not have time to check the validity of the result, so it should not be read as a measurement of H₀.</p>
+                    <p class="key-result"><span class="meta-pill">Key result:</span> Built a working end-to-end pipeline and combined seven real gravitational-wave events into a single H₀ posterior. Validating the result is the next step, so this is not yet a measurement of H₀.</p>
                     <p class="work-links"><a class="transcript-link" href="https://github.com/AyushSinghAca/darksiren-joint-hubble-pipeline" target="_blank" rel="noopener noreferrer">View code</a></p>
                     <details class="work-details">
                         <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
@@ -583,11 +583,9 @@
                             <p><span class="meta-pill">Real data → Scalable computation</span><br>
                             I then connected the pipeline to real LIGO/Virgo strain data, the GLADE+ galaxy catalog, and the LVK O1–O4b injection campaign. Since evaluating the galaxy likelihood across the full catalog was computationally prohibitive, I implemented a chunked GPU calculation over 22.6M GLADE+ galaxies on the DIRAC HPC cluster, reproducing the unbatched likelihood to full floating-point precision.</p>
                             <p><span class="meta-pill">Inference → Unexpected bias</span><br>
-                            The first full analysis revealed a systematic bias toward higher H₀. Rather than treating this as a sampler failure, I traced the behavior through the individual components of the likelihood and identified the source of the bias.</p>
-                            <p><span class="meta-pill">Debugging → Deeper limitation</span><br>
-                            After correcting the pipeline-level issue, a residual effect remained when the distance range of a gravitational-wave event approached the effective depth of the GLADE+ galaxy catalog. This showed that the problem was no longer simply computational: the transition from catalog-informed inference to background-only inference can itself introduce a bias in H₀.</p>
-                            <p><span class="meta-pill">Result → Research question</span><br>
-                            The project therefore evolved from building a scalable inference pipeline into investigating a more fundamental question: how does the finite depth of real galaxy catalogs limit dark-siren cosmology?</p>
+                            The first full analysis revealed a systematic bias toward higher H₀. Rather than treating this as a sampler failure, I traced the behavior through the individual components of the likelihood and looked for the source of the bias.</p>
+                            <p><span class="meta-pill">Open issues → Next steps</span><br>
+                            I tried a few fixes, but I am not sure whether they are correct. I found two issues. First, the method needs to know how many galaxies are missing from the GLADE+ catalog, and I did not have that information. Second, GLADE+ has very few galaxies far away from us. From O3 onwards, the detectors pick up more distant gravitational-wave events, so there are not enough galaxies to match them with, and H₀ cannot be measured well. Checking whether the pipeline is correct is work for the next student.</p>
                         </div>
                     </details>
                 </article>
@@ -612,7 +610,7 @@
                         <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
                         <div class="details-body">
                             <p><strong>Approach:</strong> Developed a thermal-heating based analysis and derived upper limits on the dark matter–baryon scattering cross section for four velocity-dependent interaction models, <em>n = 2, 0, −2, −4</em>. The resulting constraints were compared with existing limits from cosmic microwave background (CMB) observations.</p>
-                            <p><strong>Results:</strong> Found that the CGM constraints are comparable to CMB limits for <em>n = 2</em> and <em>n = 0</em>, while the CMB provides stronger constraints for the more velocity-dependent cases, <em>n = −2</em> and <em>n = −4</em>. This demonstrates the potential of the Milky Way CGM as a complementary thermodynamic probe of dark matter interactions.</p>
+                            <p><strong>Results:</strong> Found that the CGM constraints come within about one to two orders of magnitude of the CMB limits for <em>n = 2</em> and <em>n = 0</em>, while the CMB provides stronger constraints for the more velocity-dependent cases, <em>n = −2</em> and <em>n = −4</em>. This demonstrates the potential of the Milky Way CGM as a complementary thermodynamic probe of dark matter interactions.</p>
                             <p><strong>Outcome:</strong> The analysis forms a first exploratory study of CGM-based dark matter constraints and has been developed into a research manuscript currently in preparation.</p>
                             <p><span class="meta-pill">Methods:</span> Dark matter phenomenology · CGM heating · Scattering constraints · Velocity-dependent interactions · CMB comparison</p>
                         </div>
@@ -639,8 +637,8 @@
                     <details class="work-details">
                         <summary><span class="more">Read more about this work</span><span class="less">Show less</span></summary>
                         <div class="details-body">
-                            <p>As primary investigator, I led the full research workflow from data acquisition to analysis and interpretation. The study combined ultraviolet observations from UVIT/AstroSat FUV &amp; NUV with optical photometry and astrometric data from Gaia to construct a multiwavelength view of the region.</p>
-                            <p>I developed and executed the complete data analysis pipeline, including cross-matching multi-catalog datasets, source cleaning and filtering, and construction of stellar population diagnostics such as color–magnitude diagrams and spatial distribution maps. Applied advanced analysis techniques such as vector point diagrams, Gaussian Mixture Models (GMM), and kernel density estimation (KDE) to study stellar kinematics and separate Milky Way foreground stars (including 47 Tucanae) from SMC members, followed by isochrone fitting on UV/optical color–magnitude and color–color diagrams.</p>
+                            <p>With guidance from my advisors, I worked on the full research workflow, from data acquisition to analysis and interpretation. The study combined ultraviolet observations from UVIT/AstroSat FUV &amp; NUV with optical photometry and astrometric data from Gaia to construct a multiwavelength view of the region.</p>
+                            <p>I worked on the data analysis, including cross-matching multi-catalog datasets, source cleaning and filtering, and construction of stellar population diagnostics such as color–magnitude diagrams and spatial distribution maps. Applied advanced analysis techniques such as vector point diagrams, Gaussian Mixture Models (GMM), and kernel density estimation (KDE) to study stellar kinematics and separate Milky Way foreground stars (including 47 Tucanae) from SMC members, followed by isochrone fitting on UV/optical color–magnitude and color–color diagrams.</p>
                             <p>The analysis focused on identifying multiple stellar populations in this relatively underexplored outer region of the Small Magellanic Cloud and investigating possible tidal interactions. The results suggest population gradients and dynamical influence in the western outskirts, contributing to the understanding of the galaxy’s outer structure and evolutionary history.</p>
                         </div>
                     </details>
@@ -736,22 +734,22 @@
             <div class="section-body">
 
                 <article class="entry">
-                    <div class="entry-meta"><span class="mono">From Spring 2027</span></div>
-                    <h3>Chalk &amp; Chai</h3>
-                    <div class="entry-org">
-                        <span class="role">Founder</span>
-                    </div>
-                    <p class="entry-summary">A student-run research talk series.</p>
-                    <p class="work-links"><a class="transcript-link" href="https://ayushsinghaca.github.io/Chalk_and_Chai/" target="_blank" rel="noopener noreferrer">Visit website</a></p>
-                </article>
-
-                <article class="entry">
                     <div class="entry-meta"><span class="mono">Spring 2027</span><span class="mono mode">Teaching</span></div>
                     <h3>Teaching Assistant — Physics</h3>
                     <div class="entry-org">
                         Department of Physics · Birla Institute of Technology, Mesra
                     </div>
                     <p class="entry-summary">Teaching assistant for the institute's first-year Physics course, taken by first-year students of the 2026 batch.</p>
+                </article>
+
+                <article class="entry">
+                    <div class="entry-meta"><span class="mono">From Spring 2027</span></div>
+                    <h3>Chalk &amp; Chai</h3>
+                    <div class="entry-org">
+                        <span class="role">Co-founder &amp; Head</span>
+                    </div>
+                    <p class="entry-summary">A student-run research talk series.</p>
+                    <p class="work-links"><a class="transcript-link" href="https://ayushsinghaca.github.io/Chalk_and_Chai/" target="_blank" rel="noopener noreferrer">Visit website</a></p>
                 </article>
 
                 <article class="entry">
@@ -896,7 +894,6 @@
                     <li><h3>Scientific &amp; Numerical Computing</h3><p>NumPy · SciPy · Pandas · Matplotlib · SymPy · AstroPy · Astroquery · Numerical Integration · Differential Equations · Root Finding Techniques</p></li>
                     <li><h3>High-Performance Computing</h3><p>JAX · GPU-Accelerated Computing (CUDA) · DIRAC HPC Cluster Execution · Parallel Workflows</p></li>
                     <li><h3>Bayesian Inference &amp; Statistics</h3><p>Hierarchical Bayesian Modeling · Differentiable Probabilistic Inference · BlackJAX · MCMC · Nested Sampling · Likelihood Formulation · Gaussian Mixture Models · Kernel Density Estimation</p></li>
-                    <li><h3>Cosmology &amp; Gravitation Methods</h3><p>BAO Cosmological Constraints · Dynamical Dark Energy (w₀, wₐ) · Dark-Siren H₀ Inference (CHIMERA) · Dark Matter–Baryon Scattering Constraints</p></li>
                     <li><h3>Astronomical Data Analysis</h3><p>SAO DS9 · Aladin Sky Atlas · TOPCAT · IRAF (photometry) · DAOPHOT (PSF fitting) · CCDLAB (FITS reduction) · GLUE · Catalog Cross-Matching · Isochrone Fitting</p></li>
                     <li><h3>Catalogs &amp; Survey Data</h3><p>Gaia DR3 · AstroSat/UVIT · GLADE+ · DESI DR2 BAO · LIGO/Virgo Strain Data</p></li>
                     <li><h3>Modeling &amp; Simulations</h3><p>Stellar Evolution (PARSEC) · CLOUDY (Photoionization &amp; Gas Luminosity)</p></li>
